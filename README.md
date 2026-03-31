@@ -1,5 +1,5 @@
 # EARINLab
-Group 14 (105)
+Group 14 (105);
 Members:
-Bartosz Wielgosz
+Bartosz Wielgosz,
 Liu Ruiqi
