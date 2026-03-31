@@ -16,6 +16,33 @@ def newton_method(initial_guess, alpha, tol=1e-6, max_iter=1000):
     - max_iter: maximum number of iterations
 
     """
+    x = np.array(initial_guess, dtype = float)
+
+    for iteration in range( 1, max_iter + 1):
+        #gradiant of the target function
+        grad = np.array([2 * np.cos(x[0]), -3 * np.sin(x[1])], dtype = float)
+
+        #hessian matrix
+        hessian = np.array([[-2 * np.sin(x[0]), 0],[0, -3 * np.cos(x[1])]], dtype = float)
+
+        if np.linalg.norm(grad) < tol:
+            return x, iteration - 1
+
+        if abs(np.linalg.det(hessian)) < 1e-12:
+            print("Hessian is singular or nearly singular. Method stopped.")
+            return x, iteration - 1 
+
+        delta = np.linalg.solve(hessian, grad)# solve Hessian* delta = grad
+
+        new_guess = x - alpha * delta
+
+        if np.linalg.norm(new_guess - x) < tol:
+            return new_guess, iteration
+        
+        x = new_guess
+    
+    return x, max_iter
+
 
 def visualize():
     """
