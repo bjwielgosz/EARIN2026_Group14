@@ -51,7 +51,7 @@ def newton_method(initial_guess, alpha, tol=1e-6, max_iter=1000):
     return x, max_iter, history
 
 
-def visualize():
+def visualize(test_cases):
     """
     Visualization function: creates 3D plot of the function. Use colors to show the Z-coordinate
     """
@@ -68,20 +68,7 @@ def visualize():
     contour = plt.contour(X, Y, Z, levels=30)
     plt.clabel(contour, inline=True, fontsize=8)
 
-    # Test cases
-    test_cases = [
-        ([2.0, 2.0], 1.0),
-        ([2.0, 2.0], 0.5),
-        ([-2.0, 3.0], 1.0),
-        ([4.5, 3.0], 1.0),
-        ([1.6, 0.1], 1.0),
-        ([5, 5], 1.0),
-        ([-5, -5], 1.0),
-        ([4.5, -4.5], 1.0),
-        ([4.5, -4.5], 0.5),
-        ([4.5, 4.5], 1.0),
-        ([4.5, 4.5], 0.5)
-    ]
+    
 
     # Plot each trajectory
     for initial_guess, alpha in test_cases:
@@ -130,4 +117,22 @@ def visualize():
     plt.tight_layout()
     plt.show()
 
-visualize()
+
+# Test cases
+test_cases = [
+    ([2.0, 2.0], 1.0),
+    ([2.0, 2.0], 0.5),
+    ([-2.0, 3.0], 1.0),
+    ([4.5, 3.0], 1.0),
+    ([1.6, 0.1], 1.0)
+]
+
+visualize(test_cases)
+
+five_with_different_steps = [
+    ([5.0, 5.0], 1.0),
+    ([5.0, 5.0], 0.5),
+    ([5.0, 5.0], 0.1)
+]
+
+visualize(five_with_different_steps)
