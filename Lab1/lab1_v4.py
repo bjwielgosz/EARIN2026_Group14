@@ -20,7 +20,7 @@ def newton_method(initial_guess, alpha, tol=1e-6, max_iter=1000):
     history = [x.copy()]
 
     for iteration in range( 1, max_iter + 1):
-        #gradiant of the target function
+        #gradient of the target function
         grad = np.array([2 * np.cos(x[0]), -3 * np.sin(x[1])], dtype = float)
 
         #hessian matrix
@@ -33,9 +33,14 @@ def newton_method(initial_guess, alpha, tol=1e-6, max_iter=1000):
             print("Hessian is singular or nearly singular. Method stopped.")
             return x, iteration - 1, history
 
-        delta = np.linalg.solve(hessian, grad)# solve Hessian* delta = grad
+        #delta = np.linalg.solve(hessian, grad)# solve Hessian* delta = grad
+        #new_guess = x - alpha * delta
 
-        new_guess = x - alpha * delta
+        #since the Hessian is diagonal, we can compute the step directly without solving a linear system
+        step_x = alpha * np.cos(x[0])/np.sin(x[0]) # - (2cos/-2sin) = cos/sin (cot)
+        step_y = alpha *  -np.tan(x[1]) # - (-3sin/-3cos) = -tan
+
+        new_guess = np.array([x[0] + step_x, x[1] + step_y])
         history.append(new_guess.copy())
 
         if np.linalg.norm(new_guess - x) < tol:
@@ -70,7 +75,12 @@ def visualize():
         ([-2.0, 3.0], 1.0),
         ([4.5, 3.0], 1.0),
         ([1.6, 0.1], 1.0),
-        ([5, 5], 1.0)
+        ([5, 5], 1.0),
+        ([-5, -5], 1.0),
+        ([4.5, -4.5], 1.0),
+        ([4.5, -4.5], 0.5),
+        ([4.5, 4.5], 1.0),
+        ([4.5, 4.5], 0.5)
     ]
 
     # Plot each trajectory
