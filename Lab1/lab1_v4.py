@@ -50,74 +50,74 @@ def visualize():
     """
     Visualization function: creates 3D plot of the function. Use colors to show the Z-coordinate
     """
-    x_vals = np.linspace(-5, 5, 200)
-    y_vals = np.linspace(-5, 5, 200)
+    # Create grid
+    x_vals = np.linspace(-5, 5, 400)
+    y_vals = np.linspace(-5, 5, 400)
     X, Y = np.meshgrid(x_vals, y_vals)
     Z = function(X, Y)
 
     # Create figure
-    fig = plt.figure(figsize=(12, 9))
-    ax = fig.add_subplot(111, projection='3d')
+    plt.figure(figsize=(10, 8))
 
-    # Plot surface
-    surf = ax.plot_surface(X, Y, Z, cmap='viridis', alpha=0.75, edgecolor='none')
+    # Contour plot
+    contour = plt.contour(X, Y, Z, levels=30)
+    plt.clabel(contour, inline=True, fontsize=8)
 
-    # Example experiments: leave them in code as required
+    # Test cases
     test_cases = [
         ([2.0, 2.0], 1.0),
         ([2.0, 2.0], 0.5),
         ([-2.0, 3.0], 1.0),
         ([4.5, 3.0], 1.0),
-        ([1.6, 0.1], 1.0)
+        ([1.6, 0.1], 1.0),
+        ([5, 5], 1.0)
     ]
 
-    # Plot each Newton trajectory
+    # Plot each trajectory
     for initial_guess, alpha in test_cases:
         solution, iterations, history = newton_method(initial_guess, alpha)
 
         history = np.array(history)
-        z_history = function(history[:, 0], history[:, 1])
 
-        # Plot iteration points and connecting line
-        ax.plot(
+        
+        plt.plot(
             history[:, 0],
             history[:, 1],
-            z_history,
             marker='o',
             linewidth=2,
             markersize=4,
             label=f"init={initial_guess}, α={alpha}, iter={iterations}"
         )
 
-        # Mark final point more clearly
-        ax.scatter(
-            solution[0],
-            solution[1],
-            function(solution[0], solution[1]),
-            s=60
+        plt.scatter(
+            history[0, 0],
+            history[0, 1],
+            color='green',
+            s=60,
+            marker='s'
         )
 
-    # Labels and title
-    ax.set_xlabel("x")
-    ax.set_ylabel("y")
-    ax.set_zlabel("f(x, y)")
-    ax.set_title("Newton Method Visualization for f(x, y) = 2sin(x) + 3cos(y)")
+        plt.scatter(
+            solution[0],
+            solution[1],
+            color='red',
+            s=80,
+            marker='x'
+        )
 
-    # Color bar for surface
-    fig.colorbar(surf, shrink=0.5, aspect=10)
+    plt.xlim(-6, 6)
+    plt.ylim(-6, 6)
+
+    # Labels
+    plt.xlabel("x")
+    plt.ylabel("y")
+    plt.title("Newton Method Trajectories (Contour Plot)")
 
     # Legend
-    ax.legend(loc='upper left', bbox_to_anchor=(1.05, 1.0))
+    plt.legend(bbox_to_anchor=(1.05, 1), loc='upper left')
 
+    plt.grid(True)
     plt.tight_layout()
     plt.show()
 
 visualize()
-
-#Example usage:
-initial_guess_1 = [2.0, 2.0]
-learning_rate_1 = 0.1
-minimum_1, iterations_1, history_1 = newton_method(initial_guess_1, learning_rate_1)
-
-
-print(f"Minimum approximation with initial guess {initial_guess_1}: {minimum_1}, Iterations: {iterations_1}")
