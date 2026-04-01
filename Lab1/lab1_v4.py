@@ -17,6 +17,7 @@ def newton_method(initial_guess, alpha, tol=1e-6, max_iter=1000):
 
     """
     x = np.array(initial_guess, dtype = float)
+    print(f"Initial guess: {x}, alpha: {alpha}")
     history = [x.copy()]
 
     for iteration in range( 1, max_iter + 1):
@@ -24,14 +25,21 @@ def newton_method(initial_guess, alpha, tol=1e-6, max_iter=1000):
         grad = np.array([2 * np.cos(x[0]), -3 * np.sin(x[1])], dtype = float)
 
         #hessian matrix
-        hessian = np.array([[-2 * np.sin(x[0]), 0],[0, -3 * np.cos(x[1])]], dtype = float)
+        #hessian = np.array([[-2 * np.sin(x[0]), 0],[0, -3 * np.cos(x[1])]], dtype = float)
+        Hxx = -2 * np.sin(x[0])
+        Hyy = -3 * np.cos(x[1])
 
         if np.linalg.norm(grad) < tol:
-            return x, iteration - 1, history
+            if Hxx > 0 and Hyy > 0:
+                print("Convergence achieved: local minimum found.\n")
+                return x, iteration - 1, history, True
+            else:
+                print("Convergence achieved: stationary point found, but it is not a local minimum.\n")
+                return x, iteration - 1, history, False
 
-        if abs(np.linalg.det(hessian)) < 1e-12:
-            print("Hessian is singular or nearly singular. Method stopped.")
-            return x, iteration - 1, history
+        if abs(Hxx * Hyy) < 1e-12:
+            print("Hessian is singular or nearly singular. Method stopped.\n")
+            return x, iteration - 1, history, False
 
         #delta = np.linalg.solve(hessian, grad)# solve Hessian* delta = grad
         #new_guess = x - alpha * delta
@@ -44,11 +52,17 @@ def newton_method(initial_guess, alpha, tol=1e-6, max_iter=1000):
         history.append(new_guess.copy())
 
         if np.linalg.norm(new_guess - x) < tol:
-            return new_guess, iteration, history
+            if Hxx > 0 and Hyy > 0:
+                print("Convergence achieved: local minimum found.\n")
+                return new_guess, iteration, history, True
+            else:
+                print("Convergence achieved: stationary point found, but it is not a local minimum.\n")
+                return new_guess, iteration, history, False
         
         x = new_guess
     
-    return x, max_iter, history
+    print("Maximum iterations reached without convergence.\n")
+    return x, max_iter, history, False
 
 
 def visualize(test_cases):
@@ -72,19 +86,30 @@ def visualize(test_cases):
 
     # Plot each trajectory
     for initial_guess, alpha in test_cases:
-        solution, iterations, history = newton_method(initial_guess, alpha)
+        solution, iterations, history, minimised = newton_method(initial_guess, alpha)
 
         history = np.array(history)
 
-        
-        plt.plot(
-            history[:, 0],
-            history[:, 1],
-            marker='o',
-            linewidth=2,
-            markersize=4,
-            label=f"init={initial_guess}, α={alpha}, iter={iterations}"
-        )
+        if minimised:
+            plt.plot(
+                history[:, 0],
+                history[:, 1],
+                marker='o',
+                linewidth=2,
+                markersize=4,
+                label=f"init={initial_guess}, α={alpha}, iter={iterations}"
+            )
+        else:
+            # dashed line for non-minimising trajectories
+            plt.plot(
+                history[:, 0],
+                history[:, 1],
+                marker='o',
+                linewidth=2,
+                markersize=4,
+                linestyle='dashed',
+                label=f"init={initial_guess}, α={alpha}, iter={iterations} (not minimised)"
+            )
 
         plt.scatter(
             history[0, 0],
@@ -119,16 +144,37 @@ def visualize(test_cases):
 
 
 # Test cases
-test_cases = [
+print("Minimising cases:    \n")
+minimising_cases = [
+    ([-2.0, 3.0], 1.0),
+    ([4.5, 3.0], 0.5),
+    ([-0.5, 4.0], 0.5),
+    ([4.0, -2.0], 0.5),
+    ([-1.0, -4.0], 1.0)
+]
+
+visualize(minimising_cases)
+
+print("Non-minimising cases:    \n")
+non_minimising_cases = [
     ([2.0, 2.0], 1.0),
     ([2.0, 2.0], 0.5),
-    ([-2.0, 3.0], 1.0),
-    ([4.5, 3.0], 1.0),
     ([1.6, 0.1], 1.0)
 ]
 
-visualize(test_cases)
+visualize(non_minimising_cases)
 
+print("Same vector, different step sizes:    \n")
+different_steps = [
+    ([2.0, 2.0], 1.5),
+    ([2.0, 2.0], 1.0),
+    ([2.0, 2.0], 0.5),
+    ([2.0, 2.0], 0.1)
+]
+
+visualize(different_steps)
+
+print("Cases leaving the boundary:    \n")
 five_with_different_steps = [
     ([5.0, 5.0], 1.0),
     ([5.0, 5.0], 0.5),
