@@ -65,7 +65,7 @@ def newton_method(initial_guess, alpha, tol=1e-6, max_iter=1000):
     return x, max_iter, history, False
 
 
-def visualize(test_cases):
+def visualize(test_cases, plot_title="Newton Method Trajectories"):
     """
     Visualization function: creates 3D plot of the function. Use colors to show the Z-coordinate
     """
@@ -91,6 +91,7 @@ def visualize(test_cases):
         history = np.array(history)
 
         if minimised:
+            # solid line for minimising trajectories
             plt.plot(
                 history[:, 0],
                 history[:, 1],
@@ -111,6 +112,7 @@ def visualize(test_cases):
                 label=f"init={initial_guess}, α={alpha}, iter={iterations} (not minimised)"
             )
 
+        # Initial guess marker
         plt.scatter(
             history[0, 0],
             history[0, 1],
@@ -119,6 +121,7 @@ def visualize(test_cases):
             marker='s'
         )
 
+        # Final solution marker
         plt.scatter(
             solution[0],
             solution[1],
@@ -133,7 +136,7 @@ def visualize(test_cases):
     # Labels
     plt.xlabel("x")
     plt.ylabel("y")
-    plt.title("Newton Method Trajectories (Contour Plot)")
+    plt.title(plot_title)
 
     # Legend
     plt.legend(bbox_to_anchor=(1.05, 1), loc='upper left')
@@ -150,10 +153,11 @@ minimising_cases = [
     ([4.5, 3.0], 0.5),
     ([-0.5, 4.0], 0.5),
     ([4.0, -2.0], 0.5),
-    ([-1.0, -4.0], 1.0)
+    ([-1.0, -4.0], 1.0),
+    ([-2.0, -2.0], 1.0),
+    ([-2.0, -4.0], 1.0)
 ]
-
-visualize(minimising_cases)
+visualize(minimising_cases, "Minimising Cases")
 
 print("Non-minimising cases:    \n")
 non_minimising_cases = [
@@ -161,18 +165,16 @@ non_minimising_cases = [
     ([2.0, 2.0], 0.5),
     ([1.6, 0.1], 1.0)
 ]
-
-visualize(non_minimising_cases)
+visualize(non_minimising_cases, "Non-Minimising Cases")
 
 print("Same vector, different step sizes:    \n")
 different_steps = [
-    ([2.0, 2.0], 1.5),
-    ([2.0, 2.0], 1.0),
-    ([2.0, 2.0], 0.5),
-    ([2.0, 2.0], 0.1)
+    ([-2.0, 2.0], 1.5),
+    ([-2.0, 2.0], 1.0),
+    ([-2.0, 2.0], 0.5),
+    ([-2.0, 2.0], 0.1)
 ]
-
-visualize(different_steps)
+visualize(different_steps, "Different Step Sizes")
 
 print("Cases leaving the boundary:    \n")
 five_with_different_steps = [
@@ -180,5 +182,29 @@ five_with_different_steps = [
     ([5.0, 5.0], 0.5),
     ([5.0, 5.0], 0.1)
 ]
+visualize(five_with_different_steps, "Cases Leaving the Boundary")
 
-visualize(five_with_different_steps)
+print("Cases close to pi values:    \n")
+close_to_pi = [
+    ([3.14, 3.14], 1.0),
+    ([3.14, 3.14], 0.5),
+    ([3.14, 3.14], 0.1),
+    ([1.57, 1.57], 1.0),
+    ([4.71, 4.71], 1.0)
+]
+visualize(close_to_pi, "Cases Close to Pi Values")
+
+close_to_0 = [
+    ([0.0, 0.0], 1.0),
+    ([0.0, 0.0], 0.5),
+    ([0.1, 0.1], 1.0),
+    ([0.1, 0.1], 0.5)
+]
+visualize(close_to_0, "Cases Close to Zero")
+
+step_helping_convergence = [
+    ([3.0, 3.0], 1.0),
+    ([3.0, 3.0], 0.5),
+    ([3.0, 3.0], 0.1)
+]
+visualize(step_helping_convergence, "Step Helping Convergence")
