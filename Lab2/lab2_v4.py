@@ -23,6 +23,9 @@ class CSP:
         self.step_counter = 0
 
     def print_sudoku(self, puzzle):
+        """
+        Function to print the sudoku board in a nice format
+        """
         for i in range(9):
             if i % 3 == 0 and i != 0:
                 print("- - - - - - - - - - -")
@@ -33,12 +36,14 @@ class CSP:
             print()
 
     def board_from_assignment(self, assignment):
+        """Function that creates a sudoku board from the initial board and the current assignment"""
         board = [row[:] for row in self.initial_board]
         for (row, col), value in assignment.items():
             board[row][col] = value
         return board
 
     def board_to_string(self, board):
+        """Function that converts a sudoku board to a string for visualization"""
         lines = []
         for i in range(9):
             if i % 3 == 0 and i != 0:
@@ -52,11 +57,13 @@ class CSP:
         return "\n".join(lines)
 
     def visualize(self):
+        """Function to print the visualization messages"""
         print("\n" + "*" * 7 + " Visualization " + "*" * 7)
         for message in self.viz:
             print(message)
 
     def solve(self):
+        """Main function to solve the CSP using backtracking with forward checking and MRV heuristic"""
         for var in self.variables:
             if len(self.domains[var]) == 0:
                 self.viz.append(
@@ -69,6 +76,7 @@ class CSP:
         return self.solution, self.viz
 
     def select_unassigned_variable(self, assignment):
+        """Function that selects the next variable to assign using MRV heuristic"""
         unassigned = [var for var in self.variables if var not in assignment]
         if not unassigned:
             return None
@@ -77,6 +85,7 @@ class CSP:
         return min(unassigned, key=lambda var: len(self.domains[var]))
 
     def is_consistent(self, var, value, assignment):
+        """Function that checks if assigning value to var is consistent with the current assignment"""
         for neighbor in self.constraints[var]:
             if neighbor in assignment and assignment[neighbor] == value:
                 return False
@@ -116,6 +125,7 @@ class CSP:
         return True, removed
 
     def restore_domains(self, removed):
+        """Function that restores the domains after backtracking"""
         for var, value in removed:
             self.domains[var].add(value)
 
@@ -170,13 +180,17 @@ class CSP:
 
 
 def validate_puzzle(puzzle):
+    """Function that validates the input puzzle format and checks for initial consistency"""
+    # Check if puzzle is a list of 9 lists
     if not isinstance(puzzle, list) or len(puzzle) != 9:
         raise ValueError("Puzzle must be a list with exactly 9 rows.")
 
+	# Check if each row is a list of length 9
     for row in puzzle:
         if not isinstance(row, list) or len(row) != 9:
             raise ValueError("Each row must be a list with exactly 9 elements.")
 
+	# Check if all entries are integers between 0 and 9
     for i in range(9):
         for j in range(9):
             value = puzzle[i][j]
@@ -210,8 +224,8 @@ def validate_puzzle(puzzle):
                     f"Invalid puzzle: duplicate value in 3x3 box starting at ({box_row}, {box_col})."
                 )
 
-
 def get_neighbors(cell):
+    """Function that returns the neighboring cells of a given cell in the sudoku grid"""
     row, col = cell
     neighbors = set()
 
@@ -237,6 +251,7 @@ def get_neighbors(cell):
 
 
 def get_domain(puzzle, cell):
+    """Function that returns the legal values for a given cell based on the current puzzle state"""
     row, col = cell
     used = set()
 
@@ -261,14 +276,14 @@ def get_domain(puzzle, cell):
     return set(range(1, 10)) - used
 
 
-# Function converts puzzle to CSP inputs
 def build_sudoku_csp(puzzle):
+    """Function that builds the CSP inputs (variables, domains, constraints) from the given sudoku puzzle"""
     validate_puzzle(puzzle)
 
     variables = []
     domains = {}
-    neighbors_only_variables = {}#only contain cells with variables, no fixed number
-
+    neighbors_only_variables = {} # only contain cells with variables, no fixed number
+    
     # Variables = all empty cells
     for i in range(9):
         for j in range(9):
