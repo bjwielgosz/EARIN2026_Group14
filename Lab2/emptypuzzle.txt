@@ -1,0 +1,1787 @@
+******* Original puzzle *******
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+
+******* Solution *******
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 4 2 | 8 9 7 | 6 3 1
+9 6 8 | 3 4 1 | 5 7 2
+
+******* Visualization *******
+Select variable (0, 0) with domain [1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+Step 1: try (0, 0) = 1
+Board after assignment:
+1 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 1 from domain of (4, 0); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (8, 0); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (0, 2); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (0, 5); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (2, 2); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (1, 0); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (0, 8); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (3, 0); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (5, 0); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (0, 1); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (0, 7); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (1, 2); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (0, 4); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (2, 1); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (7, 0); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (1, 1); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (0, 3); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (2, 0); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (0, 6); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 1 from domain of (6, 0); new domain = [2, 3, 4, 5, 6, 7, 8, 9]
+Select variable (0, 1) with domain [2, 3, 4, 5, 6, 7, 8, 9]
+
+Step 2: try (0, 1) = 2
+Board after assignment:
+1 2 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 2 from domain of (3, 1); new domain = [1, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (5, 1); new domain = [1, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (0, 2); new domain = [3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (0, 5); new domain = [3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (2, 2); new domain = [3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (1, 0); new domain = [3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (0, 8); new domain = [3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (7, 1); new domain = [1, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (0, 7); new domain = [3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (1, 2); new domain = [3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (0, 4); new domain = [3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (2, 1); new domain = [3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (6, 1); new domain = [1, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (4, 1); new domain = [1, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (8, 1); new domain = [1, 3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (1, 1); new domain = [3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (0, 3); new domain = [3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (2, 0); new domain = [3, 4, 5, 6, 7, 8, 9]
+FC: remove 2 from domain of (0, 6); new domain = [3, 4, 5, 6, 7, 8, 9]
+Select variable (0, 2) with domain [3, 4, 5, 6, 7, 8, 9]
+
+Step 3: try (0, 2) = 3
+Board after assignment:
+1 2 3 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 3 from domain of (0, 5); new domain = [4, 5, 6, 7, 8, 9]
+FC: remove 3 from domain of (2, 2); new domain = [4, 5, 6, 7, 8, 9]
+FC: remove 3 from domain of (1, 0); new domain = [4, 5, 6, 7, 8, 9]
+FC: remove 3 from domain of (0, 8); new domain = [4, 5, 6, 7, 8, 9]
+FC: remove 3 from domain of (6, 2); new domain = [1, 2, 4, 5, 6, 7, 8, 9]
+FC: remove 3 from domain of (4, 2); new domain = [1, 2, 4, 5, 6, 7, 8, 9]
+FC: remove 3 from domain of (8, 2); new domain = [1, 2, 4, 5, 6, 7, 8, 9]
+FC: remove 3 from domain of (0, 7); new domain = [4, 5, 6, 7, 8, 9]
+FC: remove 3 from domain of (1, 2); new domain = [4, 5, 6, 7, 8, 9]
+FC: remove 3 from domain of (0, 4); new domain = [4, 5, 6, 7, 8, 9]
+FC: remove 3 from domain of (2, 1); new domain = [4, 5, 6, 7, 8, 9]
+FC: remove 3 from domain of (3, 2); new domain = [1, 2, 4, 5, 6, 7, 8, 9]
+FC: remove 3 from domain of (5, 2); new domain = [1, 2, 4, 5, 6, 7, 8, 9]
+FC: remove 3 from domain of (1, 1); new domain = [4, 5, 6, 7, 8, 9]
+FC: remove 3 from domain of (0, 3); new domain = [4, 5, 6, 7, 8, 9]
+FC: remove 3 from domain of (2, 0); new domain = [4, 5, 6, 7, 8, 9]
+FC: remove 3 from domain of (0, 6); new domain = [4, 5, 6, 7, 8, 9]
+FC: remove 3 from domain of (7, 2); new domain = [1, 2, 4, 5, 6, 7, 8, 9]
+Select variable (0, 3) with domain [4, 5, 6, 7, 8, 9]
+
+Step 4: try (0, 3) = 4
+Board after assignment:
+1 2 3 | 4 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 4 from domain of (4, 3); new domain = [1, 2, 3, 5, 6, 7, 8, 9]
+FC: remove 4 from domain of (8, 3); new domain = [1, 2, 3, 5, 6, 7, 8, 9]
+FC: remove 4 from domain of (0, 5); new domain = [5, 6, 7, 8, 9]
+FC: remove 4 from domain of (0, 8); new domain = [5, 6, 7, 8, 9]
+FC: remove 4 from domain of (2, 5); new domain = [1, 2, 3, 5, 6, 7, 8, 9]
+FC: remove 4 from domain of (1, 3); new domain = [1, 2, 3, 5, 6, 7, 8, 9]
+FC: remove 4 from domain of (3, 3); new domain = [1, 2, 3, 5, 6, 7, 8, 9]
+FC: remove 4 from domain of (5, 3); new domain = [1, 2, 3, 5, 6, 7, 8, 9]
+FC: remove 4 from domain of (0, 7); new domain = [5, 6, 7, 8, 9]
+FC: remove 4 from domain of (2, 4); new domain = [1, 2, 3, 5, 6, 7, 8, 9]
+FC: remove 4 from domain of (0, 4); new domain = [5, 6, 7, 8, 9]
+FC: remove 4 from domain of (1, 5); new domain = [1, 2, 3, 5, 6, 7, 8, 9]
+FC: remove 4 from domain of (7, 3); new domain = [1, 2, 3, 5, 6, 7, 8, 9]
+FC: remove 4 from domain of (1, 4); new domain = [1, 2, 3, 5, 6, 7, 8, 9]
+FC: remove 4 from domain of (0, 6); new domain = [5, 6, 7, 8, 9]
+FC: remove 4 from domain of (2, 3); new domain = [1, 2, 3, 5, 6, 7, 8, 9]
+FC: remove 4 from domain of (6, 3); new domain = [1, 2, 3, 5, 6, 7, 8, 9]
+Select variable (0, 4) with domain [5, 6, 7, 8, 9]
+
+Step 5: try (0, 4) = 5
+Board after assignment:
+1 2 3 | 4 5 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 5 from domain of (3, 4); new domain = [1, 2, 3, 4, 6, 7, 8, 9]
+FC: remove 5 from domain of (5, 4); new domain = [1, 2, 3, 4, 6, 7, 8, 9]
+FC: remove 5 from domain of (0, 5); new domain = [6, 7, 8, 9]
+FC: remove 5 from domain of (0, 8); new domain = [6, 7, 8, 9]
+FC: remove 5 from domain of (2, 5); new domain = [1, 2, 3, 6, 7, 8, 9]
+FC: remove 5 from domain of (1, 3); new domain = [1, 2, 3, 6, 7, 8, 9]
+FC: remove 5 from domain of (7, 4); new domain = [1, 2, 3, 4, 6, 7, 8, 9]
+FC: remove 5 from domain of (0, 7); new domain = [6, 7, 8, 9]
+FC: remove 5 from domain of (2, 4); new domain = [1, 2, 3, 6, 7, 8, 9]
+FC: remove 5 from domain of (1, 5); new domain = [1, 2, 3, 6, 7, 8, 9]
+FC: remove 5 from domain of (6, 4); new domain = [1, 2, 3, 4, 6, 7, 8, 9]
+FC: remove 5 from domain of (4, 4); new domain = [1, 2, 3, 4, 6, 7, 8, 9]
+FC: remove 5 from domain of (8, 4); new domain = [1, 2, 3, 4, 6, 7, 8, 9]
+FC: remove 5 from domain of (1, 4); new domain = [1, 2, 3, 6, 7, 8, 9]
+FC: remove 5 from domain of (0, 6); new domain = [6, 7, 8, 9]
+FC: remove 5 from domain of (2, 3); new domain = [1, 2, 3, 6, 7, 8, 9]
+Select variable (0, 5) with domain [6, 7, 8, 9]
+
+Step 6: try (0, 5) = 6
+Board after assignment:
+1 2 3 | 4 5 6 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 6 from domain of (0, 8); new domain = [7, 8, 9]
+FC: remove 6 from domain of (2, 5); new domain = [1, 2, 3, 7, 8, 9]
+FC: remove 6 from domain of (1, 3); new domain = [1, 2, 3, 7, 8, 9]
+FC: remove 6 from domain of (6, 5); new domain = [1, 2, 3, 4, 5, 7, 8, 9]
+FC: remove 6 from domain of (4, 5); new domain = [1, 2, 3, 4, 5, 7, 8, 9]
+FC: remove 6 from domain of (8, 5); new domain = [1, 2, 3, 4, 5, 7, 8, 9]
+FC: remove 6 from domain of (0, 7); new domain = [7, 8, 9]
+FC: remove 6 from domain of (2, 4); new domain = [1, 2, 3, 7, 8, 9]
+FC: remove 6 from domain of (1, 5); new domain = [1, 2, 3, 7, 8, 9]
+FC: remove 6 from domain of (3, 5); new domain = [1, 2, 3, 4, 5, 7, 8, 9]
+FC: remove 6 from domain of (5, 5); new domain = [1, 2, 3, 4, 5, 7, 8, 9]
+FC: remove 6 from domain of (1, 4); new domain = [1, 2, 3, 7, 8, 9]
+FC: remove 6 from domain of (0, 6); new domain = [7, 8, 9]
+FC: remove 6 from domain of (2, 3); new domain = [1, 2, 3, 7, 8, 9]
+FC: remove 6 from domain of (7, 5); new domain = [1, 2, 3, 4, 5, 7, 8, 9]
+Select variable (0, 6) with domain [7, 8, 9]
+
+Step 7: try (0, 6) = 7
+Board after assignment:
+1 2 3 | 4 5 6 | 7 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 7 from domain of (4, 6); new domain = [1, 2, 3, 4, 5, 6, 8, 9]
+FC: remove 7 from domain of (8, 6); new domain = [1, 2, 3, 4, 5, 6, 8, 9]
+FC: remove 7 from domain of (1, 6); new domain = [1, 2, 3, 4, 5, 6, 8, 9]
+FC: remove 7 from domain of (0, 8); new domain = [8, 9]
+FC: remove 7 from domain of (2, 8); new domain = [1, 2, 3, 4, 5, 6, 8, 9]
+FC: remove 7 from domain of (5, 6); new domain = [1, 2, 3, 4, 5, 6, 8, 9]
+FC: remove 7 from domain of (3, 6); new domain = [1, 2, 3, 4, 5, 6, 8, 9]
+FC: remove 7 from domain of (0, 7); new domain = [8, 9]
+FC: remove 7 from domain of (2, 7); new domain = [1, 2, 3, 4, 5, 6, 8, 9]
+FC: remove 7 from domain of (1, 8); new domain = [1, 2, 3, 4, 5, 6, 8, 9]
+FC: remove 7 from domain of (7, 6); new domain = [1, 2, 3, 4, 5, 6, 8, 9]
+FC: remove 7 from domain of (1, 7); new domain = [1, 2, 3, 4, 5, 6, 8, 9]
+FC: remove 7 from domain of (2, 6); new domain = [1, 2, 3, 4, 5, 6, 8, 9]
+FC: remove 7 from domain of (6, 6); new domain = [1, 2, 3, 4, 5, 6, 8, 9]
+Select variable (0, 7) with domain [8, 9]
+
+Step 8: try (0, 7) = 8
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 8 from domain of (3, 7); new domain = [1, 2, 3, 4, 5, 6, 7, 9]
+FC: remove 8 from domain of (5, 7); new domain = [1, 2, 3, 4, 5, 6, 7, 9]
+FC: remove 8 from domain of (1, 6); new domain = [1, 2, 3, 4, 5, 6, 9]
+FC: remove 8 from domain of (0, 8); new domain = [9]
+FC: remove 8 from domain of (2, 8); new domain = [1, 2, 3, 4, 5, 6, 9]
+FC: remove 8 from domain of (7, 7); new domain = [1, 2, 3, 4, 5, 6, 7, 9]
+FC: remove 8 from domain of (2, 7); new domain = [1, 2, 3, 4, 5, 6, 9]
+FC: remove 8 from domain of (1, 8); new domain = [1, 2, 3, 4, 5, 6, 9]
+FC: remove 8 from domain of (6, 7); new domain = [1, 2, 3, 4, 5, 6, 7, 9]
+FC: remove 8 from domain of (4, 7); new domain = [1, 2, 3, 4, 5, 6, 7, 9]
+FC: remove 8 from domain of (8, 7); new domain = [1, 2, 3, 4, 5, 6, 7, 9]
+FC: remove 8 from domain of (1, 7); new domain = [1, 2, 3, 4, 5, 6, 9]
+FC: remove 8 from domain of (2, 6); new domain = [1, 2, 3, 4, 5, 6, 9]
+Select variable (0, 8) with domain [9]
+
+Step 9: try (0, 8) = 9
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 9 from domain of (1, 6); new domain = [1, 2, 3, 4, 5, 6]
+FC: remove 9 from domain of (2, 8); new domain = [1, 2, 3, 4, 5, 6]
+FC: remove 9 from domain of (6, 8); new domain = [1, 2, 3, 4, 5, 6, 7, 8]
+FC: remove 9 from domain of (4, 8); new domain = [1, 2, 3, 4, 5, 6, 7, 8]
+FC: remove 9 from domain of (8, 8); new domain = [1, 2, 3, 4, 5, 6, 7, 8]
+FC: remove 9 from domain of (2, 7); new domain = [1, 2, 3, 4, 5, 6]
+FC: remove 9 from domain of (1, 8); new domain = [1, 2, 3, 4, 5, 6]
+FC: remove 9 from domain of (3, 8); new domain = [1, 2, 3, 4, 5, 6, 7, 8]
+FC: remove 9 from domain of (5, 8); new domain = [1, 2, 3, 4, 5, 6, 7, 8]
+FC: remove 9 from domain of (1, 7); new domain = [1, 2, 3, 4, 5, 6]
+FC: remove 9 from domain of (2, 6); new domain = [1, 2, 3, 4, 5, 6]
+FC: remove 9 from domain of (7, 8); new domain = [1, 2, 3, 4, 5, 6, 7, 8]
+Select variable (1, 0) with domain [4, 5, 6, 7, 8, 9]
+
+Step 10: try (1, 0) = 4
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 4 from domain of (4, 0); new domain = [2, 3, 5, 6, 7, 8, 9]
+FC: remove 4 from domain of (8, 0); new domain = [2, 3, 5, 6, 7, 8, 9]
+FC: remove 4 from domain of (2, 2); new domain = [5, 6, 7, 8, 9]
+FC: remove 4 from domain of (1, 6); new domain = [1, 2, 3, 5, 6]
+FC: remove 4 from domain of (3, 0); new domain = [2, 3, 5, 6, 7, 8, 9]
+FC: remove 4 from domain of (5, 0); new domain = [2, 3, 5, 6, 7, 8, 9]
+FC: remove 4 from domain of (1, 2); new domain = [5, 6, 7, 8, 9]
+FC: remove 4 from domain of (2, 1); new domain = [5, 6, 7, 8, 9]
+FC: remove 4 from domain of (1, 8); new domain = [1, 2, 3, 5, 6]
+FC: remove 4 from domain of (7, 0); new domain = [2, 3, 5, 6, 7, 8, 9]
+FC: remove 4 from domain of (1, 1); new domain = [5, 6, 7, 8, 9]
+FC: remove 4 from domain of (2, 0); new domain = [5, 6, 7, 8, 9]
+FC: remove 4 from domain of (1, 7); new domain = [1, 2, 3, 5, 6]
+FC: remove 4 from domain of (6, 0); new domain = [2, 3, 5, 6, 7, 8, 9]
+Select variable (1, 1) with domain [5, 6, 7, 8, 9]
+
+Step 11: try (1, 1) = 5
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 5 from domain of (3, 1); new domain = [1, 3, 4, 6, 7, 8, 9]
+FC: remove 5 from domain of (5, 1); new domain = [1, 3, 4, 6, 7, 8, 9]
+FC: remove 5 from domain of (2, 2); new domain = [6, 7, 8, 9]
+FC: remove 5 from domain of (1, 6); new domain = [1, 2, 3, 6]
+FC: remove 5 from domain of (7, 1); new domain = [1, 3, 4, 6, 7, 8, 9]
+FC: remove 5 from domain of (1, 2); new domain = [6, 7, 8, 9]
+FC: remove 5 from domain of (2, 1); new domain = [6, 7, 8, 9]
+FC: remove 5 from domain of (6, 1); new domain = [1, 3, 4, 6, 7, 8, 9]
+FC: remove 5 from domain of (1, 8); new domain = [1, 2, 3, 6]
+FC: remove 5 from domain of (4, 1); new domain = [1, 3, 4, 6, 7, 8, 9]
+FC: remove 5 from domain of (8, 1); new domain = [1, 3, 4, 6, 7, 8, 9]
+FC: remove 5 from domain of (2, 0); new domain = [6, 7, 8, 9]
+FC: remove 5 from domain of (1, 7); new domain = [1, 2, 3, 6]
+Select variable (1, 2) with domain [6, 7, 8, 9]
+
+Step 12: try (1, 2) = 6
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 6 from domain of (2, 2); new domain = [7, 8, 9]
+FC: remove 6 from domain of (1, 6); new domain = [1, 2, 3]
+FC: remove 6 from domain of (6, 2); new domain = [1, 2, 4, 5, 7, 8, 9]
+FC: remove 6 from domain of (4, 2); new domain = [1, 2, 4, 5, 7, 8, 9]
+FC: remove 6 from domain of (8, 2); new domain = [1, 2, 4, 5, 7, 8, 9]
+FC: remove 6 from domain of (2, 1); new domain = [7, 8, 9]
+FC: remove 6 from domain of (1, 8); new domain = [1, 2, 3]
+FC: remove 6 from domain of (3, 2); new domain = [1, 2, 4, 5, 7, 8, 9]
+FC: remove 6 from domain of (5, 2); new domain = [1, 2, 4, 5, 7, 8, 9]
+FC: remove 6 from domain of (2, 0); new domain = [7, 8, 9]
+FC: remove 6 from domain of (1, 7); new domain = [1, 2, 3]
+FC: remove 6 from domain of (7, 2); new domain = [1, 2, 4, 5, 7, 8, 9]
+Select variable (1, 6) with domain [1, 2, 3]
+
+Step 13: try (1, 6) = 1
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 0 0 0 | 1 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 1 from domain of (4, 6); new domain = [2, 3, 4, 5, 6, 8, 9]
+FC: remove 1 from domain of (8, 6); new domain = [2, 3, 4, 5, 6, 8, 9]
+FC: remove 1 from domain of (1, 3); new domain = [2, 3, 7, 8, 9]
+FC: remove 1 from domain of (2, 8); new domain = [2, 3, 4, 5, 6]
+FC: remove 1 from domain of (5, 6); new domain = [2, 3, 4, 5, 6, 8, 9]
+FC: remove 1 from domain of (3, 6); new domain = [2, 3, 4, 5, 6, 8, 9]
+FC: remove 1 from domain of (2, 7); new domain = [2, 3, 4, 5, 6]
+FC: remove 1 from domain of (1, 5); new domain = [2, 3, 7, 8, 9]
+FC: remove 1 from domain of (1, 8); new domain = [2, 3]
+FC: remove 1 from domain of (7, 6); new domain = [2, 3, 4, 5, 6, 8, 9]
+FC: remove 1 from domain of (1, 4); new domain = [2, 3, 7, 8, 9]
+FC: remove 1 from domain of (1, 7); new domain = [2, 3]
+FC: remove 1 from domain of (2, 6); new domain = [2, 3, 4, 5, 6]
+FC: remove 1 from domain of (6, 6); new domain = [2, 3, 4, 5, 6, 8, 9]
+Select variable (1, 7) with domain [2, 3]
+
+Step 14: try (1, 7) = 2
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 0 0 0 | 1 2 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 2 from domain of (3, 7); new domain = [1, 3, 4, 5, 6, 7, 9]
+FC: remove 2 from domain of (5, 7); new domain = [1, 3, 4, 5, 6, 7, 9]
+FC: remove 2 from domain of (1, 3); new domain = [3, 7, 8, 9]
+FC: remove 2 from domain of (2, 8); new domain = [3, 4, 5, 6]
+FC: remove 2 from domain of (7, 7); new domain = [1, 3, 4, 5, 6, 7, 9]
+FC: remove 2 from domain of (2, 7); new domain = [3, 4, 5, 6]
+FC: remove 2 from domain of (1, 5); new domain = [3, 7, 8, 9]
+FC: remove 2 from domain of (1, 8); new domain = [3]
+FC: remove 2 from domain of (6, 7); new domain = [1, 3, 4, 5, 6, 7, 9]
+FC: remove 2 from domain of (4, 7); new domain = [1, 3, 4, 5, 6, 7, 9]
+FC: remove 2 from domain of (8, 7); new domain = [1, 3, 4, 5, 6, 7, 9]
+FC: remove 2 from domain of (1, 4); new domain = [3, 7, 8, 9]
+FC: remove 2 from domain of (2, 6); new domain = [3, 4, 5, 6]
+Select variable (1, 8) with domain [3]
+
+Step 15: try (1, 8) = 3
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 0 0 0 | 1 2 3
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 3 from domain of (1, 3); new domain = [7, 8, 9]
+FC: remove 3 from domain of (2, 8); new domain = [4, 5, 6]
+FC: remove 3 from domain of (6, 8); new domain = [1, 2, 4, 5, 6, 7, 8]
+FC: remove 3 from domain of (4, 8); new domain = [1, 2, 4, 5, 6, 7, 8]
+FC: remove 3 from domain of (8, 8); new domain = [1, 2, 4, 5, 6, 7, 8]
+FC: remove 3 from domain of (2, 7); new domain = [4, 5, 6]
+FC: remove 3 from domain of (1, 5); new domain = [7, 8, 9]
+FC: remove 3 from domain of (3, 8); new domain = [1, 2, 4, 5, 6, 7, 8]
+FC: remove 3 from domain of (5, 8); new domain = [1, 2, 4, 5, 6, 7, 8]
+FC: remove 3 from domain of (1, 4); new domain = [7, 8, 9]
+FC: remove 3 from domain of (2, 6); new domain = [4, 5, 6]
+FC: remove 3 from domain of (7, 8); new domain = [1, 2, 4, 5, 6, 7, 8]
+Select variable (1, 3) with domain [7, 8, 9]
+
+Step 16: try (1, 3) = 7
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 0 0 | 1 2 3
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 7 from domain of (4, 3); new domain = [1, 2, 3, 5, 6, 8, 9]
+FC: remove 7 from domain of (8, 3); new domain = [1, 2, 3, 5, 6, 8, 9]
+FC: remove 7 from domain of (2, 5); new domain = [1, 2, 3, 8, 9]
+FC: remove 7 from domain of (3, 3); new domain = [1, 2, 3, 5, 6, 8, 9]
+FC: remove 7 from domain of (5, 3); new domain = [1, 2, 3, 5, 6, 8, 9]
+FC: remove 7 from domain of (2, 4); new domain = [1, 2, 3, 8, 9]
+FC: remove 7 from domain of (1, 5); new domain = [8, 9]
+FC: remove 7 from domain of (7, 3); new domain = [1, 2, 3, 5, 6, 8, 9]
+FC: remove 7 from domain of (1, 4); new domain = [8, 9]
+FC: remove 7 from domain of (2, 3); new domain = [1, 2, 3, 8, 9]
+FC: remove 7 from domain of (6, 3); new domain = [1, 2, 3, 5, 6, 8, 9]
+Select variable (1, 4) with domain [8, 9]
+
+Step 17: try (1, 4) = 8
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 0 | 1 2 3
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 8 from domain of (3, 4); new domain = [1, 2, 3, 4, 6, 7, 9]
+FC: remove 8 from domain of (5, 4); new domain = [1, 2, 3, 4, 6, 7, 9]
+FC: remove 8 from domain of (2, 5); new domain = [1, 2, 3, 9]
+FC: remove 8 from domain of (7, 4); new domain = [1, 2, 3, 4, 6, 7, 9]
+FC: remove 8 from domain of (2, 4); new domain = [1, 2, 3, 9]
+FC: remove 8 from domain of (1, 5); new domain = [9]
+FC: remove 8 from domain of (6, 4); new domain = [1, 2, 3, 4, 6, 7, 9]
+FC: remove 8 from domain of (4, 4); new domain = [1, 2, 3, 4, 6, 7, 9]
+FC: remove 8 from domain of (8, 4); new domain = [1, 2, 3, 4, 6, 7, 9]
+FC: remove 8 from domain of (2, 3); new domain = [1, 2, 3, 9]
+Select variable (1, 5) with domain [9]
+
+Step 18: try (1, 5) = 9
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 9 from domain of (2, 5); new domain = [1, 2, 3]
+FC: remove 9 from domain of (6, 5); new domain = [1, 2, 3, 4, 5, 7, 8]
+FC: remove 9 from domain of (4, 5); new domain = [1, 2, 3, 4, 5, 7, 8]
+FC: remove 9 from domain of (8, 5); new domain = [1, 2, 3, 4, 5, 7, 8]
+FC: remove 9 from domain of (2, 4); new domain = [1, 2, 3]
+FC: remove 9 from domain of (3, 5); new domain = [1, 2, 3, 4, 5, 7, 8]
+FC: remove 9 from domain of (5, 5); new domain = [1, 2, 3, 4, 5, 7, 8]
+FC: remove 9 from domain of (2, 3); new domain = [1, 2, 3]
+FC: remove 9 from domain of (7, 5); new domain = [1, 2, 3, 4, 5, 7, 8]
+Select variable (2, 0) with domain [7, 8, 9]
+
+Step 19: try (2, 0) = 7
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 7 from domain of (4, 0); new domain = [2, 3, 5, 6, 8, 9]
+FC: remove 7 from domain of (8, 0); new domain = [2, 3, 5, 6, 8, 9]
+FC: remove 7 from domain of (2, 2); new domain = [8, 9]
+FC: remove 7 from domain of (3, 0); new domain = [2, 3, 5, 6, 8, 9]
+FC: remove 7 from domain of (5, 0); new domain = [2, 3, 5, 6, 8, 9]
+FC: remove 7 from domain of (2, 1); new domain = [8, 9]
+FC: remove 7 from domain of (7, 0); new domain = [2, 3, 5, 6, 8, 9]
+FC: remove 7 from domain of (6, 0); new domain = [2, 3, 5, 6, 8, 9]
+Select variable (2, 1) with domain [8, 9]
+
+Step 20: try (2, 1) = 8
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 8 from domain of (3, 1); new domain = [1, 3, 4, 6, 7, 9]
+FC: remove 8 from domain of (5, 1); new domain = [1, 3, 4, 6, 7, 9]
+FC: remove 8 from domain of (2, 2); new domain = [9]
+FC: remove 8 from domain of (7, 1); new domain = [1, 3, 4, 6, 7, 9]
+FC: remove 8 from domain of (6, 1); new domain = [1, 3, 4, 6, 7, 9]
+FC: remove 8 from domain of (4, 1); new domain = [1, 3, 4, 6, 7, 9]
+FC: remove 8 from domain of (8, 1); new domain = [1, 3, 4, 6, 7, 9]
+Select variable (2, 2) with domain [9]
+
+Step 21: try (2, 2) = 9
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 9 from domain of (6, 2); new domain = [1, 2, 4, 5, 7, 8]
+FC: remove 9 from domain of (4, 2); new domain = [1, 2, 4, 5, 7, 8]
+FC: remove 9 from domain of (8, 2); new domain = [1, 2, 4, 5, 7, 8]
+FC: remove 9 from domain of (3, 2); new domain = [1, 2, 4, 5, 7, 8]
+FC: remove 9 from domain of (5, 2); new domain = [1, 2, 4, 5, 7, 8]
+FC: remove 9 from domain of (7, 2); new domain = [1, 2, 4, 5, 7, 8]
+Select variable (2, 3) with domain [1, 2, 3]
+
+Step 22: try (2, 3) = 1
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 1 from domain of (4, 3); new domain = [2, 3, 5, 6, 8, 9]
+FC: remove 1 from domain of (8, 3); new domain = [2, 3, 5, 6, 8, 9]
+FC: remove 1 from domain of (2, 5); new domain = [2, 3]
+FC: remove 1 from domain of (3, 3); new domain = [2, 3, 5, 6, 8, 9]
+FC: remove 1 from domain of (5, 3); new domain = [2, 3, 5, 6, 8, 9]
+FC: remove 1 from domain of (2, 4); new domain = [2, 3]
+FC: remove 1 from domain of (7, 3); new domain = [2, 3, 5, 6, 8, 9]
+FC: remove 1 from domain of (6, 3); new domain = [2, 3, 5, 6, 8, 9]
+Select variable (2, 4) with domain [2, 3]
+
+Step 23: try (2, 4) = 2
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 2 from domain of (3, 4); new domain = [1, 3, 4, 6, 7, 9]
+FC: remove 2 from domain of (5, 4); new domain = [1, 3, 4, 6, 7, 9]
+FC: remove 2 from domain of (2, 5); new domain = [3]
+FC: remove 2 from domain of (7, 4); new domain = [1, 3, 4, 6, 7, 9]
+FC: remove 2 from domain of (6, 4); new domain = [1, 3, 4, 6, 7, 9]
+FC: remove 2 from domain of (4, 4); new domain = [1, 3, 4, 6, 7, 9]
+FC: remove 2 from domain of (8, 4); new domain = [1, 3, 4, 6, 7, 9]
+Select variable (2, 5) with domain [3]
+
+Step 24: try (2, 5) = 3
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 3 from domain of (6, 5); new domain = [1, 2, 4, 5, 7, 8]
+FC: remove 3 from domain of (4, 5); new domain = [1, 2, 4, 5, 7, 8]
+FC: remove 3 from domain of (8, 5); new domain = [1, 2, 4, 5, 7, 8]
+FC: remove 3 from domain of (3, 5); new domain = [1, 2, 4, 5, 7, 8]
+FC: remove 3 from domain of (5, 5); new domain = [1, 2, 4, 5, 7, 8]
+FC: remove 3 from domain of (7, 5); new domain = [1, 2, 4, 5, 7, 8]
+Select variable (2, 6) with domain [4, 5, 6]
+
+Step 25: try (2, 6) = 4
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 4 from domain of (4, 6); new domain = [2, 3, 5, 6, 8, 9]
+FC: remove 4 from domain of (8, 6); new domain = [2, 3, 5, 6, 8, 9]
+FC: remove 4 from domain of (2, 8); new domain = [5, 6]
+FC: remove 4 from domain of (5, 6); new domain = [2, 3, 5, 6, 8, 9]
+FC: remove 4 from domain of (3, 6); new domain = [2, 3, 5, 6, 8, 9]
+FC: remove 4 from domain of (2, 7); new domain = [5, 6]
+FC: remove 4 from domain of (7, 6); new domain = [2, 3, 5, 6, 8, 9]
+FC: remove 4 from domain of (6, 6); new domain = [2, 3, 5, 6, 8, 9]
+Select variable (2, 7) with domain [5, 6]
+
+Step 26: try (2, 7) = 5
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 5 from domain of (3, 7); new domain = [1, 3, 4, 6, 7, 9]
+FC: remove 5 from domain of (5, 7); new domain = [1, 3, 4, 6, 7, 9]
+FC: remove 5 from domain of (2, 8); new domain = [6]
+FC: remove 5 from domain of (7, 7); new domain = [1, 3, 4, 6, 7, 9]
+FC: remove 5 from domain of (6, 7); new domain = [1, 3, 4, 6, 7, 9]
+FC: remove 5 from domain of (4, 7); new domain = [1, 3, 4, 6, 7, 9]
+FC: remove 5 from domain of (8, 7); new domain = [1, 3, 4, 6, 7, 9]
+Select variable (2, 8) with domain [6]
+
+Step 27: try (2, 8) = 6
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 6 from domain of (6, 8); new domain = [1, 2, 4, 5, 7, 8]
+FC: remove 6 from domain of (4, 8); new domain = [1, 2, 4, 5, 7, 8]
+FC: remove 6 from domain of (8, 8); new domain = [1, 2, 4, 5, 7, 8]
+FC: remove 6 from domain of (3, 8); new domain = [1, 2, 4, 5, 7, 8]
+FC: remove 6 from domain of (5, 8); new domain = [1, 2, 4, 5, 7, 8]
+FC: remove 6 from domain of (7, 8); new domain = [1, 2, 4, 5, 7, 8]
+Select variable (3, 0) with domain [2, 3, 5, 6, 8, 9]
+
+Step 28: try (3, 0) = 2
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 2 from domain of (4, 0); new domain = [3, 5, 6, 8, 9]
+FC: remove 2 from domain of (8, 0); new domain = [3, 5, 6, 8, 9]
+FC: remove 2 from domain of (4, 2); new domain = [1, 4, 5, 7, 8]
+FC: remove 2 from domain of (3, 3); new domain = [3, 5, 6, 8, 9]
+FC: remove 2 from domain of (5, 0); new domain = [3, 5, 6, 8, 9]
+FC: remove 2 from domain of (3, 6); new domain = [3, 5, 6, 8, 9]
+FC: remove 2 from domain of (7, 0); new domain = [3, 5, 6, 8, 9]
+FC: remove 2 from domain of (3, 2); new domain = [1, 4, 5, 7, 8]
+FC: remove 2 from domain of (3, 5); new domain = [1, 4, 5, 7, 8]
+FC: remove 2 from domain of (5, 2); new domain = [1, 4, 5, 7, 8]
+FC: remove 2 from domain of (3, 8); new domain = [1, 4, 5, 7, 8]
+FC: remove 2 from domain of (6, 0); new domain = [3, 5, 6, 8, 9]
+Select variable (3, 2) with domain [1, 4, 5, 7, 8]
+
+Step 29: try (3, 2) = 1
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 0 1 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 1 from domain of (3, 4); new domain = [3, 4, 6, 7, 9]
+FC: remove 1 from domain of (3, 1); new domain = [3, 4, 6, 7, 9]
+FC: remove 1 from domain of (3, 7); new domain = [3, 4, 6, 7, 9]
+FC: remove 1 from domain of (5, 1); new domain = [3, 4, 6, 7, 9]
+FC: remove 1 from domain of (6, 2); new domain = [2, 4, 5, 7, 8]
+FC: remove 1 from domain of (4, 2); new domain = [4, 5, 7, 8]
+FC: remove 1 from domain of (8, 2); new domain = [2, 4, 5, 7, 8]
+FC: remove 1 from domain of (4, 1); new domain = [3, 4, 6, 7, 9]
+FC: remove 1 from domain of (3, 5); new domain = [4, 5, 7, 8]
+FC: remove 1 from domain of (5, 2); new domain = [4, 5, 7, 8]
+FC: remove 1 from domain of (3, 8); new domain = [4, 5, 7, 8]
+FC: remove 1 from domain of (7, 2); new domain = [2, 4, 5, 7, 8]
+Select variable (3, 5) with domain [4, 5, 7, 8]
+
+Step 30: try (3, 5) = 4
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 0 1 | 0 0 4 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 4 from domain of (3, 4); new domain = [3, 6, 7, 9]
+FC: remove 4 from domain of (3, 1); new domain = [3, 6, 7, 9]
+FC: remove 4 from domain of (3, 7); new domain = [3, 6, 7, 9]
+FC: remove 4 from domain of (5, 4); new domain = [1, 3, 6, 7, 9]
+FC: remove 4 from domain of (6, 5); new domain = [1, 2, 5, 7, 8]
+FC: remove 4 from domain of (4, 5); new domain = [1, 2, 5, 7, 8]
+FC: remove 4 from domain of (8, 5); new domain = [1, 2, 5, 7, 8]
+FC: remove 4 from domain of (4, 4); new domain = [1, 3, 6, 7, 9]
+FC: remove 4 from domain of (3, 8); new domain = [5, 7, 8]
+FC: remove 4 from domain of (5, 5); new domain = [1, 2, 5, 7, 8]
+FC: remove 4 from domain of (7, 5); new domain = [1, 2, 5, 7, 8]
+Select variable (3, 8) with domain [5, 7, 8]
+
+Step 31: try (3, 8) = 5
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 0 1 | 0 0 4 | 0 0 5
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 5 from domain of (4, 6); new domain = [2, 3, 6, 8, 9]
+FC: remove 5 from domain of (6, 8); new domain = [1, 2, 4, 7, 8]
+FC: remove 5 from domain of (3, 3); new domain = [3, 6, 8, 9]
+FC: remove 5 from domain of (5, 6); new domain = [2, 3, 6, 8, 9]
+FC: remove 5 from domain of (4, 8); new domain = [1, 2, 4, 7, 8]
+FC: remove 5 from domain of (3, 6); new domain = [3, 6, 8, 9]
+FC: remove 5 from domain of (8, 8); new domain = [1, 2, 4, 7, 8]
+FC: remove 5 from domain of (5, 8); new domain = [1, 2, 4, 7, 8]
+FC: remove 5 from domain of (7, 8); new domain = [1, 2, 4, 7, 8]
+Select variable (3, 1) with domain [3, 6, 7, 9]
+
+Step 32: try (3, 1) = 3
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 0 0 4 | 0 0 5
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 3 from domain of (4, 0); new domain = [5, 6, 8, 9]
+FC: remove 3 from domain of (3, 4); new domain = [6, 7, 9]
+FC: remove 3 from domain of (3, 7); new domain = [6, 7, 9]
+FC: remove 3 from domain of (5, 1); new domain = [4, 6, 7, 9]
+FC: remove 3 from domain of (7, 1); new domain = [1, 4, 6, 7, 9]
+FC: remove 3 from domain of (3, 3); new domain = [6, 8, 9]
+FC: remove 3 from domain of (5, 0); new domain = [5, 6, 8, 9]
+FC: remove 3 from domain of (3, 6); new domain = [6, 8, 9]
+FC: remove 3 from domain of (6, 1); new domain = [1, 4, 6, 7, 9]
+FC: remove 3 from domain of (4, 1); new domain = [4, 6, 7, 9]
+FC: remove 3 from domain of (8, 1); new domain = [1, 4, 6, 7, 9]
+Select variable (3, 3) with domain [6, 8, 9]
+
+Step 33: try (3, 3) = 6
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 0 4 | 0 0 5
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 6 from domain of (3, 4); new domain = [7, 9]
+FC: remove 6 from domain of (4, 3); new domain = [2, 3, 5, 8, 9]
+FC: remove 6 from domain of (3, 7); new domain = [7, 9]
+FC: remove 6 from domain of (5, 4); new domain = [1, 3, 7, 9]
+FC: remove 6 from domain of (8, 3); new domain = [2, 3, 5, 8, 9]
+FC: remove 6 from domain of (3, 6); new domain = [8, 9]
+FC: remove 6 from domain of (5, 3); new domain = [2, 3, 5, 8, 9]
+FC: remove 6 from domain of (7, 3); new domain = [2, 3, 5, 8, 9]
+FC: remove 6 from domain of (4, 4); new domain = [1, 3, 7, 9]
+FC: remove 6 from domain of (6, 3); new domain = [2, 3, 5, 8, 9]
+Select variable (3, 4) with domain [7, 9]
+
+Step 34: try (3, 4) = 7
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 0 0 5
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 7 from domain of (3, 7); new domain = [9]
+FC: remove 7 from domain of (5, 4); new domain = [1, 3, 9]
+FC: remove 7 from domain of (7, 4); new domain = [1, 3, 4, 6, 9]
+FC: remove 7 from domain of (4, 5); new domain = [1, 2, 5, 8]
+FC: remove 7 from domain of (6, 4); new domain = [1, 3, 4, 6, 9]
+FC: remove 7 from domain of (4, 4); new domain = [1, 3, 9]
+FC: remove 7 from domain of (5, 5); new domain = [1, 2, 5, 8]
+FC: remove 7 from domain of (8, 4); new domain = [1, 3, 4, 6, 9]
+Select variable (3, 7) with domain [9]
+
+Step 35: try (3, 7) = 9
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 0 9 5
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 9 from domain of (4, 6); new domain = [2, 3, 6, 8]
+FC: remove 9 from domain of (5, 7); new domain = [1, 3, 4, 6, 7]
+FC: remove 9 from domain of (7, 7); new domain = [1, 3, 4, 6, 7]
+FC: remove 9 from domain of (5, 6); new domain = [2, 3, 6, 8]
+FC: remove 9 from domain of (3, 6); new domain = [8]
+FC: remove 9 from domain of (6, 7); new domain = [1, 3, 4, 6, 7]
+FC: remove 9 from domain of (4, 7); new domain = [1, 3, 4, 6, 7]
+FC: remove 9 from domain of (8, 7); new domain = [1, 3, 4, 6, 7]
+Select variable (3, 6) with domain [8]
+
+Step 36: try (3, 6) = 8
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 8 from domain of (4, 6); new domain = [2, 3, 6]
+FC: remove 8 from domain of (8, 6); new domain = [2, 3, 5, 6, 9]
+FC: remove 8 from domain of (5, 6); new domain = [2, 3, 6]
+FC: remove 8 from domain of (4, 8); new domain = [1, 2, 4, 7]
+FC: remove 8 from domain of (7, 6); new domain = [2, 3, 5, 6, 9]
+FC: remove 8 from domain of (5, 8); new domain = [1, 2, 4, 7]
+FC: remove 8 from domain of (6, 6); new domain = [2, 3, 5, 6, 9]
+Select variable (4, 4) with domain [1, 3, 9]
+
+Step 37: try (4, 4) = 1
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+0 0 0 | 0 1 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 1 from domain of (5, 4); new domain = [3, 9]
+FC: remove 1 from domain of (7, 4); new domain = [3, 4, 6, 9]
+FC: remove 1 from domain of (4, 5); new domain = [2, 5, 8]
+FC: remove 1 from domain of (4, 8); new domain = [2, 4, 7]
+FC: remove 1 from domain of (6, 4); new domain = [3, 4, 6, 9]
+FC: remove 1 from domain of (4, 7); new domain = [3, 4, 6, 7]
+FC: remove 1 from domain of (5, 5); new domain = [2, 5, 8]
+FC: remove 1 from domain of (8, 4); new domain = [3, 4, 6, 9]
+Select variable (5, 4) with domain [3, 9]
+
+Step 38: try (5, 4) = 3
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+0 0 0 | 0 1 0 | 0 0 0
+0 0 0 | 0 3 0 | 0 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 3 from domain of (4, 3); new domain = [2, 5, 8, 9]
+FC: remove 3 from domain of (5, 7); new domain = [1, 4, 6, 7]
+FC: remove 3 from domain of (7, 4); new domain = [4, 6, 9]
+FC: remove 3 from domain of (5, 6); new domain = [2, 6]
+FC: remove 3 from domain of (5, 3); new domain = [2, 5, 8, 9]
+FC: remove 3 from domain of (6, 4); new domain = [4, 6, 9]
+FC: remove 3 from domain of (8, 4); new domain = [4, 6, 9]
+Select variable (5, 6) with domain [2, 6]
+
+Step 39: try (5, 6) = 2
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+0 0 0 | 0 1 0 | 0 0 0
+0 0 0 | 0 3 0 | 2 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 2 from domain of (4, 6); new domain = [3, 6]
+FC: remove 2 from domain of (8, 6); new domain = [3, 5, 6, 9]
+FC: remove 2 from domain of (4, 8); new domain = [4, 7]
+FC: remove 2 from domain of (5, 3); new domain = [5, 8, 9]
+FC: remove 2 from domain of (7, 6); new domain = [3, 5, 6, 9]
+FC: remove 2 from domain of (5, 5); new domain = [5, 8]
+FC: remove 2 from domain of (5, 8); new domain = [1, 4, 7]
+FC: remove 2 from domain of (6, 6); new domain = [3, 5, 6, 9]
+Select variable (4, 6) with domain [3, 6]
+
+Step 40: try (4, 6) = 3
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+0 0 0 | 0 1 0 | 3 0 0
+0 0 0 | 0 3 0 | 2 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 3 from domain of (8, 6); new domain = [5, 6, 9]
+FC: remove 3 from domain of (7, 6); new domain = [5, 6, 9]
+FC: remove 3 from domain of (4, 7); new domain = [4, 6, 7]
+FC: remove 3 from domain of (6, 6); new domain = [5, 6, 9]
+Select variable (4, 8) with domain [4, 7]
+
+Step 41: try (4, 8) = 4
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+0 0 0 | 0 1 0 | 3 0 4
+0 0 0 | 0 3 0 | 2 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 4 from domain of (5, 7); new domain = [1, 6, 7]
+FC: remove 4 from domain of (6, 8); new domain = [1, 2, 7, 8]
+FC: remove 4 from domain of (4, 2); new domain = [5, 7, 8]
+FC: remove 4 from domain of (8, 8); new domain = [1, 2, 7, 8]
+FC: remove 4 from domain of (4, 1); new domain = [6, 7, 9]
+FC: remove 4 from domain of (4, 7); new domain = [6, 7]
+FC: remove 4 from domain of (5, 8); new domain = [1, 7]
+FC: remove 4 from domain of (7, 8); new domain = [1, 2, 7, 8]
+Select variable (4, 7) with domain [6, 7]
+
+Step 42: try (4, 7) = 6
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+0 0 0 | 0 1 0 | 3 6 4
+0 0 0 | 0 3 0 | 2 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 6 from domain of (4, 0); new domain = [5, 8, 9]
+FC: remove 6 from domain of (5, 7); new domain = [1, 7]
+FC: remove 6 from domain of (7, 7); new domain = [1, 3, 4, 7]
+FC: remove 6 from domain of (6, 7); new domain = [1, 3, 4, 7]
+FC: remove 6 from domain of (4, 1); new domain = [7, 9]
+FC: remove 6 from domain of (8, 7); new domain = [1, 3, 4, 7]
+Select variable (4, 1) with domain [7, 9]
+
+Step 43: try (4, 1) = 7
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+0 7 0 | 0 1 0 | 3 6 4
+0 0 0 | 0 3 0 | 2 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 7 from domain of (5, 1); new domain = [4, 6, 9]
+FC: remove 7 from domain of (7, 1); new domain = [1, 4, 6, 9]
+FC: remove 7 from domain of (4, 2); new domain = [5, 8]
+FC: remove 7 from domain of (6, 1); new domain = [1, 4, 6, 9]
+FC: remove 7 from domain of (5, 2); new domain = [4, 5, 8]
+FC: remove 7 from domain of (8, 1); new domain = [1, 4, 6, 9]
+Select variable (4, 2) with domain [5, 8]
+
+Step 44: try (4, 2) = 5
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+0 7 5 | 0 1 0 | 3 6 4
+0 0 0 | 0 3 0 | 2 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 5 from domain of (4, 0); new domain = [8, 9]
+FC: remove 5 from domain of (4, 3); new domain = [2, 8, 9]
+FC: remove 5 from domain of (6, 2); new domain = [2, 4, 7, 8]
+FC: remove 5 from domain of (4, 5); new domain = [2, 8]
+FC: remove 5 from domain of (5, 0); new domain = [6, 8, 9]
+FC: remove 5 from domain of (8, 2); new domain = [2, 4, 7, 8]
+FC: remove 5 from domain of (5, 2); new domain = [4, 8]
+FC: remove 5 from domain of (7, 2); new domain = [2, 4, 7, 8]
+Select variable (4, 0) with domain [8, 9]
+
+Step 45: try (4, 0) = 8
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 0 1 0 | 3 6 4
+0 0 0 | 0 3 0 | 2 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 8 from domain of (4, 3); new domain = [2, 9]
+FC: remove 8 from domain of (8, 0); new domain = [3, 5, 6, 9]
+FC: remove 8 from domain of (4, 5); new domain = [2]
+FC: remove 8 from domain of (5, 0); new domain = [6, 9]
+FC: remove 8 from domain of (7, 0); new domain = [3, 5, 6, 9]
+FC: remove 8 from domain of (5, 2); new domain = [4]
+FC: remove 8 from domain of (6, 0); new domain = [3, 5, 6, 9]
+Select variable (4, 5) with domain [2]
+
+Step 46: try (4, 5) = 2
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 0 1 2 | 3 6 4
+0 0 0 | 0 3 0 | 2 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 2 from domain of (4, 3); new domain = [9]
+FC: remove 2 from domain of (6, 5); new domain = [1, 5, 7, 8]
+FC: remove 2 from domain of (8, 5); new domain = [1, 5, 7, 8]
+FC: remove 2 from domain of (7, 5); new domain = [1, 5, 7, 8]
+Select variable (4, 3) with domain [9]
+
+Step 47: try (4, 3) = 9
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+0 0 0 | 0 3 0 | 2 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 9 from domain of (8, 3); new domain = [2, 3, 5, 8]
+FC: remove 9 from domain of (5, 3); new domain = [5, 8]
+FC: remove 9 from domain of (7, 3); new domain = [2, 3, 5, 8]
+FC: remove 9 from domain of (6, 3); new domain = [2, 3, 5, 8]
+Select variable (5, 2) with domain [4]
+
+Step 48: try (5, 2) = 4
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+0 0 4 | 0 3 0 | 2 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 4 from domain of (5, 1); new domain = [6, 9]
+FC: remove 4 from domain of (6, 2); new domain = [2, 7, 8]
+FC: remove 4 from domain of (8, 2); new domain = [2, 7, 8]
+FC: remove 4 from domain of (7, 2); new domain = [2, 7, 8]
+Select variable (5, 0) with domain [6, 9]
+
+Step 49: try (5, 0) = 6
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 0 4 | 0 3 0 | 2 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 6 from domain of (5, 1); new domain = [9]
+FC: remove 6 from domain of (8, 0); new domain = [3, 5, 9]
+FC: remove 6 from domain of (7, 0); new domain = [3, 5, 9]
+FC: remove 6 from domain of (6, 0); new domain = [3, 5, 9]
+Select variable (5, 1) with domain [9]
+
+Step 50: try (5, 1) = 9
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 0 3 0 | 2 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 9 from domain of (7, 1); new domain = [1, 4, 6]
+FC: remove 9 from domain of (6, 1); new domain = [1, 4, 6]
+FC: remove 9 from domain of (8, 1); new domain = [1, 4, 6]
+Select variable (5, 3) with domain [5, 8]
+
+Step 51: try (5, 3) = 5
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 0 | 2 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 5 from domain of (8, 3); new domain = [2, 3, 8]
+FC: remove 5 from domain of (7, 3); new domain = [2, 3, 8]
+FC: remove 5 from domain of (5, 5); new domain = [8]
+FC: remove 5 from domain of (6, 3); new domain = [2, 3, 8]
+Select variable (5, 5) with domain [8]
+
+Step 52: try (5, 5) = 8
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 0 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 8 from domain of (6, 5); new domain = [1, 5, 7]
+FC: remove 8 from domain of (8, 5); new domain = [1, 5, 7]
+FC: remove 8 from domain of (7, 5); new domain = [1, 5, 7]
+Select variable (5, 7) with domain [1, 7]
+
+Step 53: try (5, 7) = 1
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 0
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 1 from domain of (7, 7); new domain = [3, 4, 7]
+FC: remove 1 from domain of (6, 7); new domain = [3, 4, 7]
+FC: remove 1 from domain of (5, 8); new domain = [7]
+FC: remove 1 from domain of (8, 7); new domain = [3, 4, 7]
+Select variable (5, 8) with domain [7]
+
+Step 54: try (5, 8) = 7
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 7 from domain of (6, 8); new domain = [1, 2, 8]
+FC: remove 7 from domain of (8, 8); new domain = [1, 2, 8]
+FC: remove 7 from domain of (7, 8); new domain = [1, 2, 8]
+Select variable (6, 0) with domain [3, 5, 9]
+
+Step 55: try (6, 0) = 3
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 3 from domain of (8, 0); new domain = [5, 9]
+FC: remove 3 from domain of (7, 0); new domain = [5, 9]
+FC: remove 3 from domain of (6, 7); new domain = [4, 7]
+FC: remove 3 from domain of (6, 3); new domain = [2, 8]
+Select variable (6, 3) with domain [2, 8]
+
+Step 56: try (6, 3) = 2
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 0 0 | 2 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 2 from domain of (8, 3); new domain = [3, 8]
+FC: remove 2 from domain of (6, 2); new domain = [7, 8]
+FC: remove 2 from domain of (6, 8); new domain = [1, 8]
+FC: remove 2 from domain of (7, 3); new domain = [3, 8]
+Select variable (6, 2) with domain [7, 8]
+
+Step 57: try (6, 2) = 7
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 0 7 | 2 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 7 from domain of (6, 5); new domain = [1, 5]
+FC: remove 7 from domain of (8, 2); new domain = [2, 8]
+FC: remove 7 from domain of (6, 7); new domain = [4]
+FC: remove 7 from domain of (7, 2); new domain = [2, 8]
+Select variable (6, 7) with domain [4]
+
+Step 58: try (6, 7) = 4
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 0 7 | 2 0 0 | 0 4 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 4 from domain of (7, 7); new domain = [3, 7]
+FC: remove 4 from domain of (6, 1); new domain = [1, 6]
+FC: remove 4 from domain of (6, 4); new domain = [6, 9]
+FC: remove 4 from domain of (8, 7); new domain = [3, 7]
+Select variable (6, 1) with domain [1, 6]
+
+Step 59: try (6, 1) = 1
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 0 0 | 0 4 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 1 from domain of (7, 1); new domain = [4, 6]
+FC: remove 1 from domain of (6, 5); new domain = [5]
+FC: remove 1 from domain of (6, 8); new domain = [8]
+FC: remove 1 from domain of (8, 1); new domain = [4, 6]
+Select variable (6, 5) with domain [5]
+
+Step 60: try (6, 5) = 5
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 0 5 | 0 4 0
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 5 from domain of (8, 5); new domain = [1, 7]
+FC: remove 5 from domain of (6, 6); new domain = [6, 9]
+FC: remove 5 from domain of (7, 5); new domain = [1, 7]
+Select variable (6, 8) with domain [8]
+
+Step 61: try (6, 8) = 8
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 0 5 | 0 4 8
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 8 from domain of (8, 8); new domain = [1, 2]
+FC: remove 8 from domain of (7, 8); new domain = [1, 2]
+Select variable (6, 4) with domain [6, 9]
+
+Step 62: try (6, 4) = 6
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 0 4 8
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 6 from domain of (7, 4); new domain = [4, 9]
+FC: remove 6 from domain of (8, 4); new domain = [4, 9]
+FC: remove 6 from domain of (6, 6); new domain = [9]
+Select variable (6, 6) with domain [9]
+
+Step 63: try (6, 6) = 9
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+0 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 9 from domain of (8, 6); new domain = [5, 6]
+FC: remove 9 from domain of (7, 6); new domain = [5, 6]
+Select variable (7, 0) with domain [5, 9]
+
+Step 64: try (7, 0) = 5
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 0 0 | 0 0 0 | 0 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 5 from domain of (8, 0); new domain = [9]
+FC: remove 5 from domain of (7, 6); new domain = [6]
+Select variable (7, 6) with domain [6]
+
+Step 65: try (7, 6) = 6
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 0 0 | 0 0 0 | 6 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 6 from domain of (8, 6); new domain = [5]
+FC: remove 6 from domain of (7, 1); new domain = [4]
+Select variable (7, 1) with domain [4]
+
+Step 66: try (7, 1) = 4
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 4 0 | 0 0 0 | 6 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 4 from domain of (7, 4); new domain = [9]
+FC: remove 4 from domain of (8, 1); new domain = [6]
+Select variable (7, 4) with domain [9]
+
+Step 67: try (7, 4) = 9
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 4 0 | 0 9 0 | 6 0 0
+0 0 0 | 0 0 0 | 0 0 0
+FC: remove 9 from domain of (8, 4); new domain = [4]
+Select variable (8, 0) with domain [9]
+
+Step 68: try (8, 0) = 9
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 4 0 | 0 9 0 | 6 0 0
+9 0 0 | 0 0 0 | 0 0 0
+Select variable (8, 1) with domain [6]
+
+Step 69: try (8, 1) = 6
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 4 0 | 0 9 0 | 6 0 0
+9 6 0 | 0 0 0 | 0 0 0
+Select variable (8, 4) with domain [4]
+
+Step 70: try (8, 4) = 4
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 4 0 | 0 9 0 | 6 0 0
+9 6 0 | 0 4 0 | 0 0 0
+Select variable (8, 6) with domain [5]
+
+Step 71: try (8, 6) = 5
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 4 0 | 0 9 0 | 6 0 0
+9 6 0 | 0 4 0 | 5 0 0
+Select variable (7, 2) with domain [2, 8]
+
+Step 72: try (7, 2) = 2
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 4 2 | 0 9 0 | 6 0 0
+9 6 0 | 0 4 0 | 5 0 0
+FC: remove 2 from domain of (8, 2); new domain = [8]
+FC: remove 2 from domain of (7, 8); new domain = [1]
+Select variable (7, 8) with domain [1]
+
+Step 73: try (7, 8) = 1
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 4 2 | 0 9 0 | 6 0 1
+9 6 0 | 0 4 0 | 5 0 0
+FC: remove 1 from domain of (8, 8); new domain = [2]
+FC: remove 1 from domain of (7, 5); new domain = [7]
+Select variable (7, 5) with domain [7]
+
+Step 74: try (7, 5) = 7
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 4 2 | 0 9 7 | 6 0 1
+9 6 0 | 0 4 0 | 5 0 0
+FC: remove 7 from domain of (7, 7); new domain = [3]
+FC: remove 7 from domain of (8, 5); new domain = [1]
+Select variable (7, 7) with domain [3]
+
+Step 75: try (7, 7) = 3
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 4 2 | 0 9 7 | 6 3 1
+9 6 0 | 0 4 0 | 5 0 0
+FC: remove 3 from domain of (7, 3); new domain = [8]
+FC: remove 3 from domain of (8, 7); new domain = [7]
+Select variable (7, 3) with domain [8]
+
+Step 76: try (7, 3) = 8
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 4 2 | 8 9 7 | 6 3 1
+9 6 0 | 0 4 0 | 5 0 0
+FC: remove 8 from domain of (8, 3); new domain = [3]
+Select variable (8, 2) with domain [8]
+
+Step 77: try (8, 2) = 8
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 4 2 | 8 9 7 | 6 3 1
+9 6 8 | 0 4 0 | 5 0 0
+Select variable (8, 3) with domain [3]
+
+Step 78: try (8, 3) = 3
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 4 2 | 8 9 7 | 6 3 1
+9 6 8 | 3 4 0 | 5 0 0
+Select variable (8, 5) with domain [1]
+
+Step 79: try (8, 5) = 1
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 4 2 | 8 9 7 | 6 3 1
+9 6 8 | 3 4 1 | 5 0 0
+Select variable (8, 7) with domain [7]
+
+Step 80: try (8, 7) = 7
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 4 2 | 8 9 7 | 6 3 1
+9 6 8 | 3 4 1 | 5 7 0
+Select variable (8, 8) with domain [2]
+
+Step 81: try (8, 8) = 2
+Board after assignment:
+1 2 3 | 4 5 6 | 7 8 9
+4 5 6 | 7 8 9 | 1 2 3
+7 8 9 | 1 2 3 | 4 5 6
+- - - - - - - - - - -
+2 3 1 | 6 7 4 | 8 9 5
+8 7 5 | 9 1 2 | 3 6 4
+6 9 4 | 5 3 8 | 2 1 7
+- - - - - - - - - - -
+3 1 7 | 2 6 5 | 9 4 8
+5 4 2 | 8 9 7 | 6 3 1
+9 6 8 | 3 4 1 | 5 7 2
+All variables assigned. First solution found.

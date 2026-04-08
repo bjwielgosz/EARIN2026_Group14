@@ -22,19 +22,6 @@ class CSP:
         self.viz = []
         self.step_counter = 0
 
-    def print_sudoku(self, puzzle):
-        """
-        Function to print the sudoku board in a nice format
-        """
-        for i in range(9):
-            if i % 3 == 0 and i != 0:
-                print("- - - - - - - - - - -")
-            for j in range(9):
-                if j % 3 == 0 and j != 0:
-                    print("|", end=" ")
-                print(puzzle[i][j], end=" ")
-            print()
-
     def board_from_assignment(self, assignment):
         """Function that creates a sudoku board from the initial board and the current assignment"""
         board = [row[:] for row in self.initial_board]
@@ -309,8 +296,28 @@ def build_sudoku_csp(puzzle):
 
     return variables, domains, constraints, puzzle
 
+def solve_puzzle(puzzle):
+    print("*" * 7, "Original puzzle", "*" * 7)
+    variables, domains, constraints, board = build_sudoku_csp(puzzle)
+    csp = CSP(variables, domains, constraints, board)
+    print(csp.board_to_string(puzzle))
 
-puzzle = [
+    print("\n" + "*" * 7, "Solution", "*" * 7)
+    sol, viz = csp.solve()
+
+    solution = [row[:] for row in puzzle]
+    if sol is not None:
+        for (i, j), value in sol.items():
+            solution[i][j] = value
+
+        print(csp.board_to_string(solution))
+        csp.visualize()
+    else:
+        print("Solution does not exist")
+        csp.visualize()
+
+
+template = [
     [5, 3, 0, 0, 7, 0, 0, 0, 0],
     [0, 0, 0, 1, 0, 5, 0, 0, 0],
     [0, 9, 8, 0, 0, 0, 0, 6, 0],
@@ -322,21 +329,64 @@ puzzle = [
     [0, 0, 0, 0, 0, 0, 4, 0, 0]
 ]
 
-print("*" * 7, "Original puzzle", "*" * 7)
-variables, domains, constraints, board = build_sudoku_csp(puzzle)
-csp = CSP(variables, domains, constraints, board)
-csp.print_sudoku(puzzle)
+unsolvable = [
+    [1, 2, 3, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 4, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 4],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+]
 
-print("\n" + "*" * 7, "Solution", "*" * 7)
-sol, viz = csp.solve()
+empty = [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+]
 
-solution = [row[:] for row in puzzle]
-if sol is not None:
-    for (i, j), value in sol.items():
-        solution[i][j] = value
+al_escargot = [
+    [1, 0, 0, 0, 0, 7, 0, 9, 0],
+    [0, 3, 0, 0, 2, 0, 0, 0, 8],
+    [0, 0, 9, 6, 0, 0, 5, 0, 0],
+    [0, 0, 5, 3, 0, 0, 9, 0, 0],
+    [0, 1, 0, 0, 8, 0, 0, 0, 2],
+    [6, 0, 0, 0, 0, 4, 0, 0, 0],
+    [3, 0, 0, 0, 0, 0, 0, 1, 0],
+    [0, 4, 0, 0, 0, 0, 0, 0, 7],
+    [0, 0, 7, 0, 0, 0, 3, 0, 0]
+]
 
-    csp.print_sudoku(solution)
-    csp.visualize()
-else:
-    print("Solution does not exist")
-    csp.visualize()
+royle = [
+    [0, 0, 0, 0, 0, 0, 0, 0, 1],
+    [0, 0, 0, 0, 0, 0, 0, 2, 3],
+    [0, 0, 4, 0, 0, 5, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 3, 0, 6, 0, 0],
+    [0, 0, 7, 0, 0, 0, 5, 8, 0],
+    [0, 0, 0, 0, 6, 7, 0, 0, 0],
+    [0, 1, 0, 0, 0, 4, 0, 0, 0],
+    [5, 2, 0, 0, 0, 0, 0, 0, 0]
+]
+bowmans_bingo = [
+    [0, 0, 6, 0, 0, 0, 4, 0, 0],
+    [0, 0, 0, 0, 5, 0, 0, 7, 0],
+    [0, 7, 0, 1, 0, 0, 0, 3, 0],
+    [8, 0, 0, 0, 7, 9, 0, 0, 6],
+    [0, 6, 0, 3, 0, 1, 0, 5, 0],
+    [7, 0, 0, 6, 2, 0, 0, 0, 4],
+    [0, 9, 0, 0, 0, 7, 0, 2, 0],
+    [0, 3, 0, 0, 6, 0, 0, 0, 0],
+    [0, 0, 8, 0, 0, 0, 9, 0, 0]
+]
+
+solve_puzzle(bowmans_bingo)
+
