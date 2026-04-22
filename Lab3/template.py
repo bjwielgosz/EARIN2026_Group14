@@ -5,7 +5,6 @@ import matplotlib.pyplot as plt
 def min_max_norm(val, min_val, max_val, new_min, new_max):
     return (val - min_val) * (new_max - new_min) / (max_val - min_val) + new_min
 
-
 class Chromosome:
     def __init__(self, length, array=None):
         """
@@ -80,6 +79,7 @@ class GeneticAlgorithm:
         self.num_steps = num_steps
 
         self.population = []
+
 
     def eval_objective_func(self, chromosome):
         """
@@ -203,6 +203,7 @@ class GeneticAlgorithm:
         trace = []
         best_overall_args = None
         best_overall_value = float("inf")
+        best_index = None
 
         for step in range(self.num_steps):
             scores = [self.eval_objective_func(ch) for ch in self.population]
@@ -222,26 +223,44 @@ class GeneticAlgorithm:
             trace.append(decoded_args + [best_value])
 
             if best_value < best_overall_value:
+                best_index = step
                 best_overall_value = best_value
                 best_overall_args = decoded_args.copy()
 
             parents = self.tournament_selection()
             self.population = self.reproduce(parents)
 
-        self.plot_func(trace)
+        #self.plot_func(trace)
 
-        print("Best solution found:", best_overall_args)
-        print("Best objective value:", best_overall_value)
+        #print("Best solution found:", best_overall_args)
+        #print("Best objective value:", best_overall_value)
 
-        return best_overall_args, best_overall_value, trace
+        return best_overall_args, best_overall_value, best_index, trace
 
+def run_multiple(ga, num_runs=10):
+    # Run the genetic algorithm 10 times to observe variability in results
+    results = []
+    for run in range(num_runs):
+        best_args, best_value, best_index, trace = ga.run()
+        print(f"Run {run + 1}:")
+        print(f"Best solution: {best_args}")
+        print(f"Best objective value: {best_value}")
+        print(f"Best found at generation: {best_index}\n")
+        results.append((best_args, best_value, best_index, trace))
+    mean_value = np.mean([res[1] for res in results])
+    print(f"\nMean best objective value over {num_runs} runs: {mean_value}")
+    standard_deviation = np.std([res[1] for res in results])
+    print(f"Standard deviation of best objective values over {num_runs} runs: {standard_deviation}")
+    avg_gen = np.mean([res[2] for res in results])
+    print(f"Average generation of best solution over {num_runs} runs: {avg_gen}")
+    best_run_idx = np.argmin([res[1] for res in results])
+    print(f"Best run index: {best_run_idx + 1}")
+    ga.plot_func(results[best_run_idx][3])
 
-# Group D parameters
-# Note:
-# The assignment defines the function, but does not explicitly fix AOI in the guide.
-# Here I use the common search interval [-5, 5] for Styblinski-Tang.
+print("Testing different mutation probabilities...")
+print("\n=== Mutation probability = 0.05 ===")
 ga = GeneticAlgorithm(
-    chromosome_length=32,          # 16 bits for x1 and 16 bits for x2
+    chromosome_length=32,
     obj_func_num_args=2,
     objective_function=objective_function,
     aoi=[-5, 5],
@@ -251,5 +270,17 @@ ga = GeneticAlgorithm(
     crossover_probability=0.8,
     num_steps=50
 )
-
-ga.run()
+run_multiple(ga)
+print("\n=== Mutation probability = 0.1 ===")
+ga = GeneticAlgorithm(
+    chromosome_length=32,
+    obj_func_num_args=2,
+    objective_function=objective_function,
+    aoi=[-5, 5],
+    population_size=100,
+    tournament_size=2,
+    mutation_probability=0.1,
+    crossover_probability=0.8,
+    num_steps=50
+)
+run_multiple(ga)
