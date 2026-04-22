@@ -258,7 +258,7 @@ def run_multiple(ga, num_runs=10, verbose=False):
         print(f"Median best objective value over {num_runs} runs: {median_value}")
         print(f"Standard deviation of best objective values over {num_runs} runs: {standard_deviation}")
         print(f"Average generation of best solution over {num_runs} runs: {avg_gen}")
-        print(f"Success rate (f(x) < -78.33): {success_rate:.2f}%")
+        print(f"Success rate (f(x) < -78.33198 + 0.1): {success_rate:.2f}%")
         print(f"Best run index: {best_run_idx + 1}")
         print(f"Best solution from best run: {results[best_run_idx][0]}")
         print(f"Best objective value from best run: {results[best_run_idx][1]}")
@@ -267,14 +267,14 @@ def run_multiple(ga, num_runs=10, verbose=False):
     return mean_value, standard_deviation, avg_gen, results[best_run_idx], success_rate
 
 
-def test_case(number, number_of_runs=10, verbose=False):
+def test_case(number, number_of_runs=10, chromosome_length=32, verbose=False):
     if number == 1:
         results = []
         print("Reference minimum: x1 = x2 = -2.903534, f(x) = -78.33198")
         print("Testing different mutation probabilities...")
         print("=== Mutation probability = 0 ===")
         ga = GeneticAlgorithm(
-            chromosome_length=32,
+            chromosome_length=chromosome_length,
             obj_func_num_args=2,
             objective_function=objective_function,
             aoi=[-5, 5],
@@ -348,7 +348,7 @@ def test_case(number, number_of_runs=10, verbose=False):
         print("Testing different tournament sizes...")
         print ("=== Tournament size = 2 ===")
         ga = GeneticAlgorithm(
-            chromosome_length=32,
+            chromosome_length=chromosome_length,
             obj_func_num_args=2,
             objective_function=objective_function,
             aoi=[-5, 5],
@@ -431,7 +431,7 @@ def test_case(number, number_of_runs=10, verbose=False):
         print("Testing different population sizes...")
         print ("=== Population size = 25 ===")
         ga = GeneticAlgorithm(
-            chromosome_length=32,
+            chromosome_length=chromosome_length,
             obj_func_num_args=2,
             objective_function=objective_function,
             aoi=[-5, 5],
@@ -505,7 +505,7 @@ def test_case(number, number_of_runs=10, verbose=False):
         print("Testing different crossover probabilities...")
         print("=== Crossover probability = 0 ===")
         ga = GeneticAlgorithm(
-            chromosome_length=32,
+            chromosome_length=chromosome_length,
             obj_func_num_args=2,
             objective_function=objective_function,
             aoi=[-5, 5],
@@ -573,7 +573,21 @@ def test_case(number, number_of_runs=10, verbose=False):
         plt.grid(True)
         plt.tight_layout()
         plt.show()
+    elif number == 5:
+        print("Optimal case:\nChromosome Length = 16, Mutation Probability = 0.5, Tournament Size = 3, Population Size = 100, Crossover Probability = 0.5")
+        ga = GeneticAlgorithm(
+            chromosome_length=16,
+            obj_func_num_args=2,
+            objective_function=objective_function,
+            aoi=[-5, 5],
+            population_size=100,
+            tournament_size=3,
+            mutation_probability=0.5,
+            crossover_probability=0.5,
+            num_steps=100
+        )
+        run_multiple(ga, number_of_runs, verbose)
     else:
         print("Invalid test case number.")
 
-test_case(1, 10, False)
+test_case(5, 10, 16, True)
