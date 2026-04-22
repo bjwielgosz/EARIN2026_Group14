@@ -230,57 +230,350 @@ class GeneticAlgorithm:
             parents = self.tournament_selection()
             self.population = self.reproduce(parents)
 
-        #self.plot_func(trace)
+        threshold = -78.33198
+        success = best_overall_value < threshold + 0.1  # Allowing a small margin for numerical precision
+        return best_overall_args, best_overall_value, best_index, trace, success
 
-        #print("Best solution found:", best_overall_args)
-        #print("Best objective value:", best_overall_value)
-
-        return best_overall_args, best_overall_value, best_index, trace
-
-def run_multiple(ga, num_runs=10):
+def run_multiple(ga, num_runs=10, verbose=False):
     # Run the genetic algorithm 10 times to observe variability in results
     results = []
     for run in range(num_runs):
-        best_args, best_value, best_index, trace = ga.run()
-        print(f"Run {run + 1}:")
-        print(f"Best solution: {best_args}")
-        print(f"Best objective value: {best_value}")
-        print(f"Best found at generation: {best_index}\n")
-        results.append((best_args, best_value, best_index, trace))
+        best_args, best_value, best_index, trace, success = ga.run()
+        if verbose:
+            print(f"Run {run + 1} done.")
+            print(f"Best solution: {best_args}")
+            print(f"Best objective value: {best_value}")
+            print(f"Best found at generation: {best_index}\n")
+            print(f"Success: {'Yes' if success else 'No'}\n")
+        results.append((best_args, best_value, best_index, trace, success))
     mean_value = np.mean([res[1] for res in results])
-    print(f"\nMean best objective value over {num_runs} runs: {mean_value}")
+    median_value = np.median([res[1] for res in results])
     standard_deviation = np.std([res[1] for res in results])
-    print(f"Standard deviation of best objective values over {num_runs} runs: {standard_deviation}")
+    success_rate = np.mean([res[4] for res in results]) * 100
     avg_gen = np.mean([res[2] for res in results])
-    print(f"Average generation of best solution over {num_runs} runs: {avg_gen}")
     best_run_idx = np.argmin([res[1] for res in results])
-    print(f"Best run index: {best_run_idx + 1}")
-    ga.plot_func(results[best_run_idx][3])
+    if verbose:
+        print(f"\n=== Summary of {num_runs} runs ===")
+        print(f"\nMean best objective value over {num_runs} runs: {mean_value}")
+        print(f"Median best objective value over {num_runs} runs: {median_value}")
+        print(f"Standard deviation of best objective values over {num_runs} runs: {standard_deviation}")
+        print(f"Average generation of best solution over {num_runs} runs: {avg_gen}")
+        print(f"Success rate (f(x) < -78.33): {success_rate:.2f}%")
+        print(f"Best run index: {best_run_idx + 1}")
+        print(f"Best solution from best run: {results[best_run_idx][0]}")
+        print(f"Best objective value from best run: {results[best_run_idx][1]}")
+        print(f"Best solution found at generation: {results[best_run_idx][2]}")
+        ga.plot_func(results[best_run_idx][3])
+    return mean_value, standard_deviation, avg_gen, results[best_run_idx], success_rate
 
-print("Testing different mutation probabilities...")
-print("\n=== Mutation probability = 0.05 ===")
-ga = GeneticAlgorithm(
-    chromosome_length=32,
-    obj_func_num_args=2,
-    objective_function=objective_function,
-    aoi=[-5, 5],
-    population_size=100,
-    tournament_size=2,
-    mutation_probability=0.05,
-    crossover_probability=0.8,
-    num_steps=50
-)
-run_multiple(ga)
-print("\n=== Mutation probability = 0.1 ===")
-ga = GeneticAlgorithm(
-    chromosome_length=32,
-    obj_func_num_args=2,
-    objective_function=objective_function,
-    aoi=[-5, 5],
-    population_size=100,
-    tournament_size=2,
-    mutation_probability=0.1,
-    crossover_probability=0.8,
-    num_steps=50
-)
-run_multiple(ga)
+
+def test_case(number, number_of_runs=10, verbose=False):
+    if number == 1:
+        results = []
+        print("Reference minimum: x1 = x2 = -2.903534, f(x) = -78.33198")
+        print("Testing different mutation probabilities...")
+        print("=== Mutation probability = 0 ===")
+        ga = GeneticAlgorithm(
+            chromosome_length=32,
+            obj_func_num_args=2,
+            objective_function=objective_function,
+            aoi=[-5, 5],
+            population_size=100,
+            tournament_size=2,
+            mutation_probability=0.0,
+            crossover_probability=0.8,
+            num_steps=100
+        )
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        print("\n=== Mutation probability = 0.05 ===")
+        ga.mutation_probability = 0.05
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        print("\n=== Mutation probability = 0.1 ===")
+        ga.mutation_probability = 0.1
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        print("\n=== Mutation probability = 0.5 ===")
+        ga.mutation_probability = 0.5
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        print("\n=== Mutation probability = 1.0 ===")
+        ga.mutation_probability = 1.0
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+
+        # plot of mutation probability vs mean best objective values
+        mutation_probs = [0.0, 0.05, 0.1, 0.5, 1.0]
+        mean_values = [res[0] for res in results]
+        plt.figure(figsize=(8, 6))
+        plt.plot(mutation_probs, mean_values, marker='o')
+        plt.xlabel("Mutation Probability")
+        plt.ylabel("Mean Best Objective Value")
+        plt.title("Effect of Mutation Probability on Mean Best Objective Value")
+        plt.xticks(mutation_probs, labels=[str(mp) for mp in mutation_probs])
+        plt.grid(True)
+        plt.tight_layout()
+        plt.show()
+
+        # plot of mutation probability vs standard deviation of best objective values
+        mutation_probs = [0.0, 0.05, 0.1, 0.5, 1.0]
+        std_devs = [res[1] for res in results]
+        plt.figure(figsize=(8, 6))
+        plt.plot(mutation_probs, std_devs, marker='o')
+        plt.xlabel("Mutation Probability")
+        plt.ylabel("Standard Deviation of Best Objective Values")
+        plt.title("Effect of Mutation Probability on Variability of Results")
+        plt.yscale("log")
+        plt.xticks(mutation_probs, labels=[str(mp) for mp in mutation_probs])
+        plt.grid(True, which="both", ls="--")
+        plt.tight_layout()
+        plt.show()
+
+        # plot of mutation probability vs success rate
+        mutation_probs = [0.0, 0.05, 0.1, 0.5, 1.0]
+        success_rates = [res[4] for res in results]
+        plt.figure(figsize=(8, 6))
+        plt.plot(mutation_probs, success_rates, marker='o')
+        plt.xlabel("Mutation Probability")
+        plt.ylabel("Success Rate (%)")
+        plt.title("Effect of Mutation Probability on Success Rate")
+        plt.xticks(mutation_probs, labels=[str(mp) for mp in mutation_probs])
+        plt.grid(True)
+        plt.tight_layout()
+        plt.show()
+    elif number == 2:
+        results = []
+        print("Reference minimum: x1 = x2 = -2.903534, f(x) = -78.33198")
+        print("Testing different tournament sizes...")
+        print ("=== Tournament size = 2 ===")
+        ga = GeneticAlgorithm(
+            chromosome_length=32,
+            obj_func_num_args=2,
+            objective_function=objective_function,
+            aoi=[-5, 5],
+            population_size=100,
+            tournament_size=2,
+            mutation_probability=0.5,
+            crossover_probability=0.8,
+            num_steps=100
+        )
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        print ("\n=== Tournament size = 3 ===")
+        ga.tournament_size = 3
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        print ("=== Tournament size = 5 ===")
+        ga.tournament_size = 5
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        print ("=== Tournament size = 10 ===")
+        ga.tournament_size = 10
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        print ("=== Tournament size = 20 ===")
+        ga.tournament_size = 20
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        #print ("\n=== Tournament size = 50 ===")
+        #ga.tournament_size = 50
+        #results.append(run_multiple(ga, number_of_runs, verbose))
+
+        #print ("\n=== Tournament size = 100 ===")
+        #ga.tournament_size = 100
+        #results.append(run_multiple(ga, number_of_runs, verbose))
+
+        #50 and 100 take really long to run
+
+        # plot of tournament size vs mean best objective values
+        tournament_sizes = [2, 3, 5, 10, 20]
+        mean_values = [res[0] for res in results]
+        plt.figure(figsize=(8, 6))
+        plt.plot(tournament_sizes, mean_values, marker='o')
+        plt.xlabel("Tournament Size")
+        plt.ylabel("Mean Best Objective Value")
+        plt.title("Effect of Tournament Size on Mean Best Objective Value")
+        plt.xticks(tournament_sizes, labels=[str(ts) for ts in tournament_sizes])
+        plt.grid(True)
+        plt.tight_layout()
+        plt.show()
+
+        # plot of tournament size vs standard deviation of best objective values
+        tournament_sizes = [2, 3, 5, 10, 20]
+        std_devs = [res[1] for res in results]
+        plt.figure(figsize=(8, 6))
+        plt.plot(tournament_sizes, std_devs, marker='o')
+        plt.xlabel("Tournament Size")
+        plt.ylabel("Standard Deviation of Best Objective Values")
+        plt.title("Effect of Tournament Size on Variability of Results")
+        plt.yscale("log")
+        plt.xticks(tournament_sizes, labels=[str(ts) for ts in tournament_sizes])
+        plt.grid(True, which="both", ls="--")
+        plt.tight_layout()
+        plt.show()
+
+        # plot of tournament size vs success rate
+        tournament_sizes = [2, 3, 5, 10, 20]
+        success_rates = [res[4] for res in results]
+        plt.figure(figsize=(8, 6))
+        plt.plot(tournament_sizes, success_rates, marker='o')
+        plt.xlabel("Tournament Size")
+        plt.ylabel("Success Rate (%)")
+        plt.title("Effect of Tournament Size on Success Rate")
+        plt.xticks(tournament_sizes, labels=[str(ts) for ts in tournament_sizes])
+        plt.grid(True)
+        plt.tight_layout()
+        plt.show()
+    elif number == 3:
+        results = []
+        print("Reference minimum: x1 = x2 = -2.903534, f(x) = -78.33198")
+        print("Testing different population sizes...")
+        print ("=== Population size = 25 ===")
+        ga = GeneticAlgorithm(
+            chromosome_length=32,
+            obj_func_num_args=2,
+            objective_function=objective_function,
+            aoi=[-5, 5],
+            population_size=25,
+            tournament_size=2,
+            mutation_probability=0.5,
+            crossover_probability=0.8,
+            num_steps=100
+        )
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        print ("\n=== Population size = 50 ===")
+        ga.population_size = 50
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        print ("=== Population size = 100 ===")
+        ga.population_size = 100
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        print ("=== Population size = 200 ===")
+        ga.population_size = 200
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        print ("=== Population size = 500 ===")
+        ga.population_size = 500
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        # plot of population size vs mean best objective values
+        population_sizes = [25, 50, 100, 200, 500]
+        mean_values = [res[0] for res in results]
+        plt.figure(figsize=(8, 6))
+        plt.plot(population_sizes, mean_values, marker='o')
+        plt.xlabel("Population Size")
+        plt.ylabel("Mean Best Objective Value")
+        plt.title("Effect of Population Size on Mean Best Objective Value")
+        plt.xticks(population_sizes, labels=[str(ps) for ps in population_sizes])
+        plt.grid(True)
+        plt.tight_layout()
+        plt.show()
+
+        # plot of population size vs standard deviation of best objective values
+        population_sizes = [25, 50, 100, 200, 500]
+        std_devs = [res[1] for res in results]
+        plt.figure(figsize=(8, 6))
+        plt.plot(population_sizes, std_devs, marker='o')
+        plt.xlabel("Population Size")
+        plt.ylabel("Standard Deviation of Best Objective Values")
+        plt.title("Effect of Population Size on Variability of Results")
+        plt.yscale("log")
+        plt.xticks(population_sizes, labels=[str(ps) for ps in population_sizes])
+        plt.grid(True, which="both", ls="--")
+        plt.tight_layout()
+        plt.show()
+
+        # plot of population size vs success rate
+        population_sizes = [25, 50, 100, 200, 500]
+        success_rates = [res[4] for res in results]
+        plt.figure(figsize=(8, 6))
+        plt.plot(population_sizes, success_rates, marker='o')
+        plt.xlabel("Population Size")
+        plt.ylabel("Success Rate (%)")
+        plt.title("Effect of Population Size on Success Rate")
+        plt.xticks(population_sizes, labels=[str(ps) for ps in population_sizes])
+        plt.grid(True)
+        plt.tight_layout()
+        plt.show()
+    elif number == 4:
+        print("Testing different crossover probabilities...")
+        results = []
+        print("Reference minimum: x1 = x2 = -2.903534, f(x) = -78.33198")
+        print("Testing different crossover probabilities...")
+        print("=== Crossover probability = 0 ===")
+        ga = GeneticAlgorithm(
+            chromosome_length=32,
+            obj_func_num_args=2,
+            objective_function=objective_function,
+            aoi=[-5, 5],
+            population_size=100,
+            tournament_size=5,
+            mutation_probability=0.5,
+            crossover_probability=0.0,
+            num_steps=100
+        )
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        print("\n=== Crossover probability = 0.05 ===")
+        ga.crossover_probability = 0.05
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        print("\n=== Crossover probability = 0.1 ===")
+        ga.crossover_probability = 0.1
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        print("\n=== Crossover probability = 0.5 ===")
+        ga.crossover_probability = 0.5
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+        print("\n=== Crossover probability = 1.0 ===")
+        ga.crossover_probability = 1.0
+        results.append(run_multiple(ga, number_of_runs, verbose))
+
+
+        # plot of crossover probability vs mean best objective values
+        crossover_probs = [0.0, 0.05, 0.1, 0.5, 1.0]
+        mean_values = [res[0] for res in results]
+        plt.figure(figsize=(8, 6))
+        plt.plot(crossover_probs, mean_values, marker='o')
+        plt.xlabel("Crossover Probability")
+        plt.ylabel("Mean Best Objective Value")
+        plt.title("Effect of Crossover Probability on Mean Best Objective Value")
+        plt.xticks(crossover_probs, labels=[str(cp) for cp in crossover_probs])
+        plt.grid(True)
+        plt.tight_layout()
+        plt.show()
+
+        # plot of crossover probability vs standard deviation of best objective values
+        crossover_probs = [0.0, 0.05, 0.1, 0.5, 1.0]
+        std_devs = [res[1] for res in results]
+        plt.figure(figsize=(8, 6))
+        plt.plot(crossover_probs, std_devs, marker='o')
+        plt.xlabel("Crossover Probability")
+        plt.ylabel("Standard Deviation of Best Objective Values")
+        plt.title("Effect of Crossover Probability on Variability of Results")
+        plt.yscale("log")
+        plt.xticks(crossover_probs, labels=[str(cp) for cp in crossover_probs])
+        plt.grid(True, which="both", ls="--")
+        plt.tight_layout()
+        plt.show()
+
+        # plot of crossover probability vs success rate
+        crossover_probs = [0.0, 0.05, 0.1, 0.5, 1.0]
+        success_rates = [res[4] for res in results]
+        plt.figure(figsize=(8, 6))
+        plt.plot(crossover_probs, success_rates, marker='o')
+        plt.xlabel("Crossover Probability")
+        plt.ylabel("Success Rate (%)")
+        plt.title("Effect of Crossover Probability on Success Rate")
+        plt.xticks(crossover_probs, labels=[str(cp) for cp in crossover_probs])
+        plt.grid(True)
+        plt.tight_layout()
+        plt.show()
+    else:
+        print("Invalid test case number.")
+
+test_case(1, 10, False)
