@@ -82,12 +82,14 @@ def build_model():
 def train_with_grid_search(model, x_train, y_train):
     """Train Random Forest with 4-fold cross-validation."""
 
-    "number of trees, maxmium of depth, The minimum number of samples required to allow further splitting, The minimum number of samples contained in a leaf node"
+    "testing parameters"
     param_grid = {
-        "classifier__n_estimators": [100, 200, 300],
-        "classifier__max_depth": [None, 5, 10],
-        "classifier__min_samples_split": [2, 5],
-        "classifier__min_samples_leaf": [1, 2]
+        "classifier__n_estimators": [100, 200, 500],
+        "classifier__max_depth": [None, 5, 10, 20],
+        "classifier__min_samples_split": [2, 5, 10],
+        "classifier__min_samples_leaf": [1, 2, 4],
+        "classifier__max_features": ["sqrt", "log2", 0.5],
+        "classifier__class_weight": [None, "balanced"],
     }
 
     grid_search = GridSearchCV(

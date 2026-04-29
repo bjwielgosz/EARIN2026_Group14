@@ -1,3 +1,6 @@
+from pathlib import Path
+
+import numpy as np
 import pandas as pd
 
 from sklearn.compose import ColumnTransformer
@@ -18,7 +21,7 @@ def load_data(file_path):
 def prepare_features(data):
     """Select useful features and target variable."""
 
-    "ingored some useless features"
+    "including these features"
     features = [
         "Pclass",
         "Sex",
@@ -78,11 +81,33 @@ def build_model():
 def train_with_grid_search(model, x_train, y_train):
     """Train Logistic Regression with 4-fold cross-validation."""
 
-    "we can change the parameter here, not sure about solver but GPT suggested"
-    param_grid = {
-        "classifier__C": [0.01, 0.1, 1, 10, 100],
-        "classifier__solver": ["liblinear", "lbfgs"]
-    }
+    "we can change the parameter here"
+    param_grid = [
+        # liblinear: l1_ratio=0 behaves like L2, l1_ratio=1 like L1
+        {
+            "classifier__solver": ["liblinear"],
+            "classifier__l1_ratio": [0, 1],
+            "classifier__C": [1e-3, 1e-2, 1e-1, 1, 10, 100],
+            "classifier__class_weight": [None, "balanced"],
+            "classifier__max_iter": [1000, 3000]
+        },
+        # solvers that support only L2 or no regularization
+        {
+            "classifier__solver": ["lbfgs", "newton-cg", "newton-cholesky", "sag"],
+            "classifier__l1_ratio": [0],
+            "classifier__C": [1e-3, 1e-2, 1e-1, 1, 10, 100, np.inf],
+            "classifier__class_weight": [None, "balanced"],
+            "classifier__max_iter": [1000, 3000]
+        },
+        # saga: intermediate l1_ratio values approximate elastic-net
+        {
+            "classifier__solver": ["saga"],
+            "classifier__l1_ratio": [0.1, 0.3, 0.5, 0.7, 0.9],
+            "classifier__C": [1e-3, 1e-2, 1e-1, 1, 10, 100],
+            "classifier__class_weight": [None, "balanced"],
+            "classifier__max_iter": [3000, 5000]
+        }
+    ]
 
     "used 4-fold"
     grid_search = GridSearchCV(
@@ -114,7 +139,9 @@ def evaluate_model(model, x_test, y_test):
 
 
 def main():
-    data = load_data("Dataset/train.csv")
+    current_dir = Path(__file__).resolve().parent
+    data_path = current_dir.parent / "Dataset" / "train.csv"
+    data = load_data(data_path)
 
     x, y = prepare_features(data)
 
