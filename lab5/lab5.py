@@ -64,7 +64,7 @@ class FullyConnected(Layer):
         # Use old weights to compute the gradient for the previous layer
         weights_before_update = self.weights.copy()
 
-        weights_grad = self.input.T @ output_error_derivative
+        weights_grad = self.input.T @ output_error_derivative # pyright: ignore[reportOptionalMemberAccess]
         bias_grad = np.sum(output_error_derivative, axis=0, keepdims=True)
 
         # SGD update
@@ -89,7 +89,7 @@ class ReLU(Layer):
         return np.maximum(0, x)
 
     def backward(self, output_error_derivative: np.ndarray) -> np.ndarray:
-        return output_error_derivative * (self.input > 0)#here (self.input > 0) is a boolean matrix
+        return output_error_derivative * (self.input > 0)# pyright: ignore[reportOptionalOperand] #here (self.input > 0) is a boolean matrix
 
 
 def softmax(logits: np.ndarray) -> np.ndarray:
