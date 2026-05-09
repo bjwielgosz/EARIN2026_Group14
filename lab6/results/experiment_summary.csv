@@ -1,0 +1,5 @@
+experiment_name,learning_rate,discount_factor,epsilon_decay,average_reward,average_length,success_rate
+baseline_alpha_0.1_gamma_0.95_decay_0.995,0.1,0.95,0.995,8.05,12.95,1.0
+higher_alpha_0.3_gamma_0.95_decay_0.995,0.3,0.95,0.995,8.05,12.95,1.0
+higher_gamma_0.1_gamma_0.99_decay_0.995,0.1,0.99,0.995,8.05,12.95,1.0
+slower_decay_alpha_0.1_gamma_0.95_decay_0.999,0.1,0.95,0.999,8.05,12.95,1.0
