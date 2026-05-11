@@ -1,12 +1,12 @@
 """
 How to run:
-    python q_learning_taxi.py
+    python taxi.py
 
 Run with hyperparameter experiments:
-    python q_learning_taxi.py --experiments
+    python taxi.py --experiments
 
 Run and show one trained episode:
-    python q_learning_taxi.py --render
+    python taxi.py --render
 """
 
 import argparse
@@ -23,7 +23,6 @@ import numpy as np
 class QLearningConfig:
     """
     Configuration class for Q-Learning hyperparameters.
-    These values can be changed for experiments.
     """
     env_name: str = "Taxi-v3"
     episodes: int = 8000
@@ -372,7 +371,7 @@ def plot_experiment_comparison(summary_rows, output_dir):
     plt.xlabel("Experiment")
     plt.ylabel("Average Evaluation Reward")
     plt.title("Comparison of Evaluation Reward")
-    plt.xticks(rotation=30)
+    plt.xticks(rotation=90)
     plt.grid(axis="y")
     plt.tight_layout()
     plt.savefig(os.path.join(output_dir, "comparison_average_reward.png"))
@@ -384,7 +383,7 @@ def plot_experiment_comparison(summary_rows, output_dir):
     plt.xlabel("Experiment")
     plt.ylabel("Success Rate")
     plt.title("Comparison of Success Rate")
-    plt.xticks(rotation=30)
+    plt.xticks(rotation=90)
     plt.ylim(0, 1.05)
     plt.grid(axis="y")
     plt.tight_layout()
@@ -433,38 +432,167 @@ def run_single_experiment(config: QLearningConfig):
 def run_hyperparameter_experiments():
     """
     Run several hyperparameter experiments.
-
-    These experiments can be used directly in the report.
     """
     base_output_dir = "results"
 
+    #need to test: learning rate (alpha), discount factor (gamma), exploration rate, epsilon/exploration decay rate
+
     experiment_configs = [
+        # baseline
         QLearningConfig(
-            experiment_name="baseline_alpha_0.1_gamma_0.95_decay_0.995",
+            experiment_name="alpha_0.1_gamma_0.95_decay_0.995",
             learning_rate=0.1,
             discount_factor=0.95,
             epsilon_decay=0.995,
             output_dir=base_output_dir,
         ),
+        # varying learning rate
         QLearningConfig(
-            experiment_name="higher_alpha_0.3_gamma_0.95_decay_0.995",
+            experiment_name="alpha_0.3_gamma_0.95_decay_0.995",
             learning_rate=0.3,
             discount_factor=0.95,
             epsilon_decay=0.995,
             output_dir=base_output_dir,
         ),
         QLearningConfig(
-            experiment_name="higher_gamma_0.1_gamma_0.99_decay_0.995",
+            experiment_name="alpha_0.5_gamma_0.95_decay_0.995",
+            learning_rate=0.5,
+            discount_factor=0.95,
+            epsilon_decay=0.995,
+            output_dir=base_output_dir,
+        ),
+        QLearningConfig(
+            experiment_name="alpha_0.9_gamma_0.95_decay_0.995",
+            learning_rate=0.9,
+            discount_factor=0.95,
+            epsilon_decay=0.995,
+            output_dir=base_output_dir,
+        ),
+        QLearningConfig(
+            experiment_name="alpha_1_gamma_0.95_decay_0.995",
+            learning_rate=1,
+            discount_factor=0.95,
+            epsilon_decay=0.995,
+            output_dir=base_output_dir,
+        ),
+        QLearningConfig(
+            experiment_name="alpha_0_gamma_0.95_decay_0.995",
+            learning_rate=0,
+            discount_factor=0.95,
+            epsilon_decay=0.995,
+            output_dir=base_output_dir,
+        ),
+        # varying discount factor
+        QLearningConfig(
+            experiment_name="alpha_0.1_gamma_0.99_decay_0.995",
             learning_rate=0.1,
             discount_factor=0.99,
             epsilon_decay=0.995,
             output_dir=base_output_dir,
         ),
         QLearningConfig(
-            experiment_name="slower_decay_alpha_0.1_gamma_0.95_decay_0.999",
+            experiment_name="alpha_0.1_gamma_0.95_decay_0.995",
+            learning_rate=0.1,
+            discount_factor=0.95,
+            epsilon_decay=0.995,
+            output_dir=base_output_dir,
+        ),
+        QLearningConfig(
+            experiment_name="alpha_0.1_gamma_0.9_decay_0.995",
+            learning_rate=0.1,
+            discount_factor=0.9,
+            epsilon_decay=0.995,
+            output_dir=base_output_dir,
+        ),
+        QLearningConfig(
+            experiment_name="alpha_0.1_gamma_0.75_decay_0.995",
+            learning_rate=0.1,
+            discount_factor=0.75,
+            epsilon_decay=0.995,
+            output_dir=base_output_dir,
+        ),
+        QLearningConfig(
+            experiment_name="alpha_0.1_gamma_0.5_decay_0.995",
+            learning_rate=0.1,  
+            discount_factor=0.5,
+            epsilon_decay=0.995,
+            output_dir=base_output_dir,
+        ),
+        QLearningConfig(
+            experiment_name="alpha_0.1_gamma_0.1_decay_0.995",
+            learning_rate=0.1,
+            discount_factor=0.1,
+            epsilon_decay=0.995,
+            output_dir=base_output_dir,
+        ),
+         QLearningConfig(
+            experiment_name="alpha_0.1_gamma_0_decay_0.995",
+            learning_rate=0.1,
+            discount_factor=0,
+            epsilon_decay=0.995,
+            output_dir=base_output_dir,
+        ),
+        # varying epsilon decay
+        QLearningConfig(
+            experiment_name="alpha_0.1_gamma_0.95_decay_0.999",
             learning_rate=0.1,
             discount_factor=0.95,
             epsilon_decay=0.999,
+            output_dir=base_output_dir,
+        ),
+        QLearningConfig(
+            experiment_name="alpha_0.1_gamma_0.95_decay_0.99",
+            learning_rate=0.1,
+            discount_factor=0.95,
+            epsilon_decay=0.99,
+            output_dir=base_output_dir,
+        ),
+        QLearningConfig(
+            experiment_name="alpha_0.1_gamma_0.95_decay_0.9",
+            learning_rate=0.1,
+            discount_factor=0.95,
+            epsilon_decay=0.9,
+            output_dir=base_output_dir,
+        ),
+        QLearningConfig(
+            experiment_name="alpha_0.1_gamma_0.95_decay_0.8",
+            learning_rate=0.1,
+            discount_factor=0.95,
+            epsilon_decay=0.8,
+            output_dir=base_output_dir,
+        ),
+        QLearningConfig(
+            experiment_name="alpha_0.1_gamma_0.95_decay_0.5",
+            learning_rate=0.1,
+            discount_factor=0.95,
+            epsilon_decay=0.5,
+            output_dir=base_output_dir,
+        ),
+        # zero decay, epsilon stays at 1, only exploration
+        QLearningConfig(
+            experiment_name="alpha_0.1_gamma_0.95_decay_1",
+            learning_rate=0.1,
+            discount_factor=0.95,
+            epsilon_decay=1,
+            output_dir=base_output_dir,
+        ),
+        # zero decay, epsilon starts at 0, only exploitation
+        QLearningConfig(
+            experiment_name="alpha_0.1_gamma_0.95_decay_0_eps_start_0",
+            learning_rate=0.1,
+            discount_factor=0.95,
+            epsilon_start=0,
+            epsilon_decay=0,
+            epsilon_min=0,
+            output_dir=base_output_dir,
+        ),
+        # zero decay, epsilon starts at 0.5, half exploration half exploitation
+        QLearningConfig(
+            experiment_name="alpha_0.1_gamma_0.95_decay_1_eps_start_0.5",
+            learning_rate=0.1,
+            discount_factor=0.95,
+            epsilon_start=0.5,
+            epsilon_decay=1,
             output_dir=base_output_dir,
         ),
     ]
