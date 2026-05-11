@@ -20,3 +20,6 @@ alpha_0.1_gamma_0.95_decay_0.5,0.1,0.95,0.5,8.05,12.95,1.0
 alpha_0.1_gamma_0.95_decay_1,0.1,0.95,1,8.05,12.95,1.0
 alpha_0.1_gamma_0.95_decay_0_eps_start_0,0.1,0.95,0,8.05,12.95,1.0
 alpha_0.1_gamma_0.95_decay_1_eps_start_0.5,0.1,0.95,1,8.05,12.95,1.0
+alpha_0.1_gamma_0.95_decay_1_4000episodes,0.1,0.95,1,8.05,12.95,1.0
+alpha_0.1_gamma_0.95_decay_1_2000episodes,0.1,0.95,1,-8.39,27.71,0.92
+alpha_0.1_gamma_0.95_decay_1_1000episodes,0.1,0.95,1,-110.02,119.05,0.43

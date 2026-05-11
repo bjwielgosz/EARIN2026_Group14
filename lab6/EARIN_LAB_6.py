@@ -1,12 +1,12 @@
 """
 How to run:
-    python taxi.py
+    python EARIN_LAB_6.py
 
 Run with hyperparameter experiments:
-    python taxi.py --experiments
+    python EARIN_LAB_6.py --experiments
 
 Run and show one trained episode:
-    python taxi.py --render
+    python EARIN_LAB_6.py --render
 """
 
 import argparse
@@ -593,6 +593,30 @@ def run_hyperparameter_experiments():
             discount_factor=0.95,
             epsilon_start=0.5,
             epsilon_decay=1,
+            output_dir=base_output_dir,
+        ),
+        QLearningConfig(
+            experiment_name="alpha_0.1_gamma_0.95_decay_1_4000episodes",
+            learning_rate=0.1,
+            discount_factor=0.95,
+            epsilon_decay=1,
+            episodes=4000,
+            output_dir=base_output_dir,
+        ),
+        QLearningConfig(
+            experiment_name="alpha_0.1_gamma_0.95_decay_1_2000episodes",
+            learning_rate=0.1,
+            discount_factor=0.95,
+            epsilon_decay=1,
+            episodes=2000,
+            output_dir=base_output_dir,
+        ),
+        QLearningConfig(
+            experiment_name="alpha_0.1_gamma_0.95_decay_1_1000episodes",
+            learning_rate=0.1,
+            discount_factor=0.95,
+            epsilon_decay=1,    
+            episodes=1000,
             output_dir=base_output_dir,
         ),
     ]
