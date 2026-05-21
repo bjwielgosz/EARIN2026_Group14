@@ -28,9 +28,9 @@ parse_number(Tokens, N) :-
     under_100(Tokens, N).
 
 
-
+%the first element of Rest must be "and" and then go to parse the rest of the list, if the rest of the list is empty then return 0
 parse_after_hundred([], 0).
-parse_after_hundred(Rest, N) :-
+parse_after_hundred(["and" | Rest], N) :-
     under_100(Rest, N),
     N > 0.
 
@@ -44,7 +44,7 @@ under_100([Word], N) :-
 under_100([Word], N) :-
     tens_word(Word, N).
 
-%if Rest haves one more elements then go here
+%if Rest has one more elements then go here
 under_100([TensWord, UnitWord], N) :-
     tens_word(TensWord, T),
     unit_word(UnitWord, U),
